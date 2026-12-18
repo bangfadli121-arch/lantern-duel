@@ -15,6 +15,7 @@ function stageShot(run, shot) {
   if (shot === 'table') {
     run.stage = 1;
     run.deckIds = LD.START_DECK.concat(['garuda-lampion']);
+    run.relics = ['lentera-pusaka'];
     LD.startDuel(run);
     const duel = run.duel;
     duel.round = 5;
@@ -24,11 +25,12 @@ function stageShot(run, shot) {
     duel.hero.maxEnergy = 7; duel.hero.energy = 5;
     duel.foe.maxEnergy = 7; duel.foe.energy = 7;
     duel.hero.lanes = [
-      LD.makeCreature(LD.CARD_BY_ID['rubah-warung']),
-      LD.makeCreature(LD.CARD_BY_ID['ular-sungai']),
-      LD.makeCreature(LD.CARD_BY_ID['kura-sirih'])
+      LD.makeCreature(LD.CARD_BY_ID['beruang-bambu']),
+      null,
+      LD.makeCreature(LD.CARD_BY_ID['kucing-lampion'])
     ];
-    duel.hero.lanes[1].hp = 2;
+    duel.hero.lanes[0].isHero = true;
+    duel.hero.lanes[2].isHero = true;
     duel.foe.lanes = [
       LD.makeCreature(LD.CARD_BY_ID['ngengat-ember']),
       LD.makeCreature(LD.CARD_BY_ID['burung-hantu']),
@@ -38,25 +40,27 @@ function stageShot(run, shot) {
     duel.foe.lanes[2].poison = 2;
     LD.refreshAuras(duel.hero);
     LD.refreshAuras(duel.foe);
-    duel.hero.hand = ['garuda-lampion', 'hujan-badai', 'katak-daun', 'kijang-komet', 'teh-jahe'];
+    duel.hero.hand = ['garuda-lampion', 'ular-sungai', 'kuda-lumping', 'wayang-bintang', 'minyak-urut'];
     duel.foe.hand = ['a', 'b', 'c', 'd'].map(function () { return 'kucing-lampion'; });
     duel.intent = { suit: 'daun', lane: 1 };
     duel.selected = 0;
     duel.laneCursor = 1;
     run.stats = { played: 9, kills: 4, damageDealt: 21, rounds: 9, duelsWon: 1 };
-    LD.say(run, 'Garuda Lampion dipilih — counter niat Daun!',
-      'Lentera mengalahkan Daun (+2 ATK). Cuaca gerimis menguatkan Hujan +1. Klik jalur untuk menaruhnya.');
+    LD.say(run, 'Paladin Cahaya dipilih — counter niat Daun di jalur tengah!',
+      'Aura Lentera +1 HP · Relic Pusaka +1 ATK · Gerimis: Hujan +1 ATK');
     LD.render(run);
     return;
   }
   if (shot === 'win' || shot === 'loss') {
     run.stage = shot === 'win' ? 2 : 1;
+    run.relics = shot === 'win'
+      ? ['lentera-pusaka', 'koin-emas'] : ['payung-abadi'];
     LD.startDuel(run);
     const duel = run.duel;
     duel.round = 8;
     duel.hero.lanes = [
       LD.makeCreature(LD.CARD_BY_ID['garuda-lampion']),
-      LD.makeCreature(LD.CARD_BY_ID['naga-sate']),
+      LD.makeCreature(LD.CARD_BY_ID['beruang-bambu']),
       null
     ];
     duel.foe.lanes = [null, LD.makeCreature(LD.CARD_BY_ID['rusa-pandan']), null];
