@@ -1,4 +1,4 @@
-/* Rendering: painted backdrop dressing, portraits, cards with SVG art,
+/* Rendering: painted backdrop dressing, portraits, cards with HD painted art,
    the full table re-render, floating numbers, canvas particles, and the
    title / draft / win / loss screens. Input lives in input.js. */
 'use strict';
@@ -15,6 +15,7 @@ LD.fitStage = function () {
 /* ---------- backdrop dressing ---------- */
 LD.dressBackdrop = function () {
   const stars = $('stars');
+  if (!stars) { $('lanternStrings').innerHTML = ''; return; }
   let starSvg = '';
   for (let i = 0; i < 90; i++) {
     const x = (i * 173) % 1280, y = (i * 97) % 300;
@@ -75,252 +76,70 @@ LD.suitIcon = function (suit, cls) {
   return '<svg class="' + (cls || 'suitIcon') + '" viewBox="0 0 24 24" aria-hidden="true">' + shapes[suit] + '</svg>';
 };
 
+/* ---------- portraits: HD painted busts (assets/portrait-*.jpg) ---------- */
 LD.faceSvg = function (face) {
-  const bg = {
-    hero: 'linear-gradient(180deg,#3a2560,#1b1233)', darma: 'linear-gradient(180deg,#5c3a1e,#2b1a0e)',
-    roro: 'linear-gradient(180deg,#1e3d5c,#0d1e33)', ratu: 'linear-gradient(180deg,#5c1e3e,#2b0e22)'
-  }[face];
-  const skin = { hero: '#e8b08a', darma: '#c98d5f', roro: '#f0c8a8', ratu: '#f5d3b3' }[face];
-  let extra = '';
-  let backExtra = '';
-  if (face === 'roro') {
-    backExtra = '<path d="M20 66q-6-46 30-50 36 4 30 50l9 34H11Z" fill="#274b6e"/>';
-  } else if (face === 'ratu') {
-    backExtra = '<path d="M22 44q-8 34 2 56M78 44q8 34-2 56" stroke="#3a1d2b" stroke-width="11" fill="none" stroke-linecap="round"/>';
-  }
-  if (face === 'hero') {
-    extra = '<path d="M28 34q22-20 44 0l-3-13q-19-10-38 0Z" fill="#241430"/>' +
-      '<rect x="24" y="30" width="52" height="7" rx="3.5" fill="#d96a2b"/>' +
-      '<circle cx="50" cy="33.5" r="4" fill="#ffd98a"/>' +
-      '<path d="M18 96q32-22 64 0v8H18Z" fill="#2b6f8e"/><path d="M42 82h16l-8 12Z" fill="#ffd98a"/>';
-  } else if (face === 'darma') {
-    extra = '<path d="M24 30q26-16 52 0l2 8H22Z" fill="#7a4a16"/>' +
-      '<rect x="20" y="36" width="60" height="6" rx="3" fill="#5c3410"/>' +
-      '<circle cx="39" cy="52" r="8" fill="none" stroke="#2b1836" stroke-width="2.4"/>' +
-      '<circle cx="61" cy="52" r="8" fill="none" stroke="#2b1836" stroke-width="2.4"/>' +
-      '<path d="M47 52h6" stroke="#2b1836" stroke-width="2.4"/>' +
-      '<path d="M34 74q16 10 32 0l-4 14q-12 6-24 0Z" fill="#d9d2c4"/>' +
-      '<path d="M16 100q34-20 68 0v6H16Z" fill="#6d4a24"/>';
-  } else if (face === 'roro') {
-    extra = '<path d="M28 40q22-18 44 0" stroke="#7ad9c2" stroke-width="3.4" fill="none"/>' +
-      '<circle cx="50" cy="26" r="5" fill="#bfe9ff"/>' +
-      '<path d="M16 100q34-20 68 0v6H16Z" fill="#1d527a"/>' +
-      '<path d="M30 92q6 6 12 0M46 96q6 6 12 0" stroke="#7ad9c2" stroke-width="2.4" fill="none"/>';
-  } else {
-    extra = '<path d="M24 34l8-18 10 12 8-20 8 20 10-12 8 18q-26 8-52 0Z" fill="#e8b34d" stroke="#8a5f10" stroke-width="2"/>' +
-      '<circle cx="50" cy="16" r="4.5" fill="#ff7a6b"/><circle cx="32" cy="24" r="3.4" fill="#7ad9c2"/>' +
-      '<circle cx="68" cy="24" r="3.4" fill="#c9a7ff"/>' +
-      '<path d="M14 102q36-24 72 0v6H14Z" fill="#7a2450"/><circle cx="50" cy="90" r="6" fill="#ffd98a"/>';
-  }
-  const eyes = face === 'darma' ? '' :
-    '<circle cx="40" cy="54" r="3.2" fill="#241430"/><circle cx="60" cy="54" r="3.2" fill="#241430"/>' +
-    '<circle cx="41.2" cy="52.8" r="1.1" fill="#fff"/><circle cx="61.2" cy="52.8" r="1.1" fill="#fff"/>';
-  const mouth = face === 'ratu'
-    ? '<path d="M42 70q8 5 16 0" stroke="#a83a5c" stroke-width="3" fill="none" stroke-linecap="round"/>'
-    : '<path d="M42 69q8 6 16 0" stroke="#7a3b2b" stroke-width="2.8" fill="none" stroke-linecap="round"/>';
-  const cheeks = '<circle cx="33" cy="64" r="4.5" fill="#ff9d8a" opacity=".55"/>' +
-    '<circle cx="67" cy="64" r="4.5" fill="#ff9d8a" opacity=".55"/>';
-  return '<svg class="face" viewBox="0 0 100 106" style="background:' + bg + ';border-radius:12px">' +
-    '<circle cx="82" cy="18" r="9" fill="#ffeec4" opacity=".9"/>' +
-    '<circle cx="14" cy="14" r="1.6" fill="#ffeec4" opacity=".8"/>' +
-    '<circle cx="30" cy="8" r="1.2" fill="#ffeec4" opacity=".6"/>' +
-    '<circle cx="64" cy="10" r="1.3" fill="#ffeec4" opacity=".7"/>' +
-    '<path d="M0 88 L18 76 L38 84 L60 74 L82 83 L100 76 L100 106 L0 106 Z" fill="rgba(8,4,18,.5)"/>' +
-    '<ellipse cx="12" cy="34" rx="5" ry="6.5" fill="#ffb35c" opacity=".95"/>' +
-    '<ellipse cx="12" cy="34" rx="2.2" ry="3.2" fill="#fff6d8"/>' +
-    '<ellipse cx="89" cy="44" rx="4.4" ry="5.8" fill="#ff7a6b" opacity=".95"/>' +
-    '<ellipse cx="89" cy="44" rx="2" ry="2.8" fill="#fff6d8"/>' + backExtra +
-    '<ellipse cx="50" cy="56" rx="24" ry="27" fill="' + skin + '"/>' +
-    cheeks + eyes + mouth + extra + '</svg>';
+  return '<img class="face faceImg" src="assets/portrait-' + face + '.jpg" alt="" draggable="false">';
 };
 
-/* Creature / spell illustration: one painted scene per archetype,
-   tinted by suit so the suit reads from colour and shape together. */
+/* ---------- card art: HD painted raster per archetype ----------
+   Twelve paintings cover the deck; the rest reuse a kindred painting
+   with a hue variant so no flat SVG creature is ever shown. */
+LD.CARD_ART = {
+  'kucing-lampion': 'imp-api', 'ngengat-ember': 'phoenix-api',
+  'rubah-warung': 'vampir-lord', 'naga-sate': 'naga-raksasa',
+  'katak-daun': 'ratu-samudra', 'kura-sirih': 'golem-batu',
+  'rusa-pandan': 'pemanah-peri', 'beruang-bambu': 'raja-iblis',
+  'kepiting-hujan': 'pembunuh-bayangan', 'burung-gerimis': 'ratu-es',
+  'ular-sungai': 'warlock-racun', 'gurita-badai': 'hydra-badai',
+  'burung-hantu': 'griffin-emas', 'kijang-komet': 'ksatria-naga',
+  'ratu-langit': 'malaikat-jatuh', 'kuda-lumping': 'ksatria-gelap',
+  'wayang-bintang': 'penyihir-arcana',
+  'teh-jahe': 'ramuan-naga', 'payung-sakti': 'perisai-arcana',
+  'sambal-setan': 'meteor-iblis', 'buku-catatan': 'kitab-mantra',
+  'gendang-pecah': 'lonceng-kiamat', 'hujan-badai': 'badai-api',
+  'minyak-urut': 'ramuan-phoenix',
+  'garuda-lampion': 'paladin-cahaya', 'raksasa-beringin': 'titan-batu',
+  'naga-muara': 'naga-badai-petir', 'penjaga-galaksi': 'lich-agung',
+  'festival-cahaya': 'kiamat-api', 'jamu-dewa': 'mata-air-suci'
+};
 LD.cardArt = function (def) {
-  const suit = LD.SUITS[def.suit];
-  const body = { lentera: '#f0a24a', daun: '#7db85c', hujan: '#5cb3e0', bintang: '#b78ae0' }[def.suit];
-  const dark = { lentera: '#8f3c10', daun: '#33591c', hujan: '#1d527a', bintang: '#5c3a8e' }[def.suit];
-  const belly = '#fff3cf';
-  let creature = '';
-  const eyes = '<circle cx="44" cy="46" r="3.4" fill="#241430"/><circle cx="58" cy="46" r="3.4" fill="#241430"/>' +
-    '<circle cx="45.2" cy="44.8" r="1.2" fill="#fff"/><circle cx="59.2" cy="44.8" r="1.2" fill="#fff"/>';
-  switch (def.art) {
-    case 'cat':
-      creature = '<path d="M34 34l-4-14 14 8M68 34l4-14-14 8" fill="' + body + '" stroke="' + dark + '" stroke-width="2.4"/>' +
-        '<ellipse cx="51" cy="56" rx="24" ry="22" fill="' + body + '"/><ellipse cx="51" cy="66" rx="13" ry="11" fill="' + belly + '"/>' +
-        '<path d="M74 66q16 2 12-16" stroke="' + dark + '" stroke-width="5" fill="none" stroke-linecap="round"/>' + eyes +
-        '<path d="M47 54h8l-4 5Z" fill="#a83a5c"/><path d="M30 52H16M31 58l-13 4M72 52h14M71 58l13 4" stroke="#fff3cf" stroke-width="1.8"/>';
-      break;
-    case 'moth':
-      creature = '<ellipse cx="28" cy="46" rx="22" ry="14" fill="' + body + '" opacity=".9" transform="rotate(-28 28 46)"/>' +
-        '<ellipse cx="74" cy="46" rx="22" ry="14" fill="' + body + '" opacity=".9" transform="rotate(28 74 46)"/>' +
-        '<ellipse cx="51" cy="56" rx="11" ry="22" fill="' + dark + '"/><circle cx="51" cy="36" r="10" fill="' + body + '"/>' +
-        '<path d="M45 28q-8-12-16-12M57 28q8-12 16-12" stroke="' + belly + '" stroke-width="2.4" fill="none"/>' + eyes;
-      break;
-    case 'fox':
-      creature = '<path d="M32 36L24 12l20 14M70 36l8-24-20 14" fill="' + body + '" stroke="' + dark + '" stroke-width="2.4"/>' +
-        '<path d="M28 44q23-16 46 0l-8 26q-15 12-30 0Z" fill="' + body + '"/>' +
-        '<path d="M40 62q11 10 22 0l-6 12q-5 4-10 0Z" fill="' + belly + '"/>' + eyes +
-        '<circle cx="51" cy="66" r="3.6" fill="#241430"/>';
-      break;
-    case 'dragon':
-      creature = '<path d="M24 66q28-34 58-26-6 10-16 12 14 2 18 12-26 16-52 10-10-2-8-8Z" fill="' + body + '"/>' +
-        '<path d="M70 30l10-14 2 16M58 34l4-16 8 13" fill="' + belly + '" stroke="' + dark + '" stroke-width="2"/>' +
-        '<circle cx="72" cy="42" r="3.6" fill="#241430"/><path d="M84 50q8 2 6 8" stroke="#ff7a6b" stroke-width="4" fill="none" stroke-linecap="round"/>' +
-        '<path d="M34 62l6-10 6 10M50 60l6-10 6 10" fill="' + dark + '"/>';
-      break;
-    case 'frog':
-      creature = '<ellipse cx="51" cy="60" rx="27" ry="20" fill="' + body + '"/>' +
-        '<ellipse cx="51" cy="68" rx="16" ry="11" fill="' + belly + '"/>' +
-        '<circle cx="36" cy="40" r="9" fill="' + body + '"/><circle cx="66" cy="40" r="9" fill="' + body + '"/>' +
-        '<circle cx="36" cy="40" r="4" fill="#241430"/><circle cx="66" cy="40" r="4" fill="#241430"/>' +
-        '<path d="M38 60q13 8 26 0" stroke="' + dark + '" stroke-width="2.6" fill="none" stroke-linecap="round"/>' +
-        '<path d="M51 22q14-12 24-4-6 12-24 4Z" fill="#5c8a35"/>';
-      break;
-    case 'turtle':
-      creature = '<ellipse cx="48" cy="58" rx="30" ry="21" fill="' + dark + '"/>' +
-        '<ellipse cx="48" cy="54" rx="24" ry="16" fill="' + body + '"/>' +
-        '<path d="M48 38v32M28 46q20 10 40 0M28 64q20-10 40 0" stroke="' + dark + '" stroke-width="2.2" fill="none"/>' +
-        '<circle cx="82" cy="52" r="10" fill="' + body + '"/><circle cx="85" cy="50" r="2.6" fill="#241430"/>' +
-        '<path d="M26 76l-8 8M66 76l8 8" stroke="' + body + '" stroke-width="7" stroke-linecap="round"/>';
-      break;
-    case 'deer':
-      creature = '<path d="M38 30q-12-16-22-16M38 30q-4-16-14-22M64 30q12-16 22-16M64 30q4-16 14-22" stroke="' + belly + '" stroke-width="3.4" fill="none" stroke-linecap="round"/>' +
-        '<ellipse cx="51" cy="56" rx="21" ry="24" fill="' + body + '"/>' +
-        '<ellipse cx="51" cy="70" rx="11" ry="9" fill="' + belly + '"/>' + eyes +
-        '<circle cx="51" cy="66" r="3.4" fill="#241430"/>' +
-        '<circle cx="36" cy="58" r="2.6" fill="#fff3cf"/><circle cx="66" cy="58" r="2.6" fill="#fff3cf"/>';
-      break;
-    case 'bear':
-      creature = '<circle cx="32" cy="30" r="11" fill="' + body + '"/><circle cx="70" cy="30" r="11" fill="' + body + '"/>' +
-        '<circle cx="32" cy="30" r="5" fill="' + belly + '"/><circle cx="70" cy="30" r="5" fill="' + belly + '"/>' +
-        '<ellipse cx="51" cy="58" rx="26" ry="24" fill="' + body + '"/>' +
-        '<ellipse cx="51" cy="66" rx="13" ry="10" fill="' + belly + '"/>' + eyes +
-        '<ellipse cx="51" cy="62" rx="5" ry="3.6" fill="#241430"/>';
-      break;
-    case 'crab':
-      creature = '<ellipse cx="51" cy="60" rx="24" ry="17" fill="' + body + '"/>' +
-        '<circle cx="16" cy="38" r="13" fill="' + body + '"/><circle cx="86" cy="38" r="13" fill="' + body + '"/>' +
-        '<path d="M16 28l8 8M86 28l-8 8" stroke="' + dark + '" stroke-width="3"/>' +
-        '<path d="M28 74l-14 8M74 74l14 8M34 78l-10 10M68 78l10 10" stroke="' + dark + '" stroke-width="4" stroke-linecap="round"/>' +
-        '<path d="M42 46V34M60 46V34" stroke="' + dark + '" stroke-width="3"/>' +
-        '<circle cx="42" cy="32" r="4.4" fill="#fff"/><circle cx="60" cy="32" r="4.4" fill="#fff"/>' +
-        '<circle cx="42" cy="32" r="2.2" fill="#241430"/><circle cx="60" cy="32" r="2.2" fill="#241430"/>';
-      break;
-    case 'bird':
-      creature = '<ellipse cx="51" cy="58" rx="21" ry="23" fill="' + body + '"/>' +
-        '<ellipse cx="51" cy="66" rx="12" ry="14" fill="' + belly + '"/>' +
-        '<path d="M32 52q-20-4-24-22 18 0 26 12M70 52q20-4 24-22-18 0-26 12" fill="' + dark + '"/>' +
-        '<path d="M44 34q7-14 14 0" stroke="' + body + '" stroke-width="5" fill="none" stroke-linecap="round"/>' + eyes +
-        '<path d="M45 54h12l-6 8Z" fill="#e8b34d"/>';
-      break;
-    case 'snake':
-      creature = '<path d="M22 78q30-26 58-8-30 12-58 8Z" fill="' + dark + '"/>' +
-        '<path d="M30 72q22-34 44-34" stroke="' + body + '" stroke-width="15" fill="none" stroke-linecap="round"/>' +
-        '<ellipse cx="76" cy="38" rx="13" ry="10" fill="' + body + '"/>' +
-        '<circle cx="80" cy="36" r="3" fill="#241430"/>' +
-        '<path d="M88 42h10M98 42l5-4M98 42l5 4" stroke="#ff7a6b" stroke-width="2.4"/>' +
-        '<path d="M38 58l8 6M52 48l8 6" stroke="' + belly + '" stroke-width="3"/>';
-      break;
-    case 'octopus':
-      creature = '<path d="M28 62q0-32 23-32t23 32Z" fill="' + body + '"/>' +
-        '<path d="M30 62q-6 16 4 20M44 64q-2 16 6 20M58 64q2 16-6 20M72 62q6 16-4 20" stroke="' + body + '" stroke-width="8" fill="none" stroke-linecap="round"/>' + eyes +
-        '<circle cx="38" cy="42" r="3" fill="' + belly + '"/><circle cx="64" cy="42" r="3" fill="' + belly + '"/>';
-      break;
-    case 'owl':
-      creature = '<ellipse cx="51" cy="56" rx="24" ry="27" fill="' + body + '"/>' +
-        '<path d="M30 36l-6-14 16 8M72 36l6-14-16 8" fill="' + dark + '"/>' +
-        '<circle cx="41" cy="48" r="9" fill="#fff3cf"/><circle cx="61" cy="48" r="9" fill="#fff3cf"/>' +
-        '<circle cx="41" cy="48" r="4" fill="#241430"/><circle cx="61" cy="48" r="4" fill="#241430"/>' +
-        '<path d="M46 58h10l-5 7Z" fill="#e8b34d"/>' +
-        '<path d="M38 76q13 7 26 0" stroke="' + dark + '" stroke-width="3" fill="none"/>';
-      break;
-    case 'queen':
-      creature = '<path d="M30 34l6-16 9 10 6-18 6 18 9-10 6 16q-21 7-42 0Z" fill="#e8b34d" stroke="#8a5f10" stroke-width="2"/>' +
-        '<ellipse cx="51" cy="56" rx="20" ry="23" fill="#f5d3b3"/>' + eyes +
-        '<path d="M43 68q8 5 16 0" stroke="#a83a5c" stroke-width="3" fill="none" stroke-linecap="round"/>' +
-        '<path d="M28 52q-4 24 4 32M74 52q4 24-4 32" stroke="#3a1d2b" stroke-width="8" fill="none" stroke-linecap="round"/>';
-      break;
-    case 'cup':
-      creature = '<path d="M28 38h42l-5 34q-16 8-32 0Z" fill="' + body + '"/>' +
-        '<path d="M70 44q16 2 12 14-3 10-16 8" stroke="' + dark + '" stroke-width="5" fill="none"/>' +
-        '<path d="M40 28q4-8 0-14M54 28q4-8 0-14" stroke="#fff3cf" stroke-width="3.4" fill="none" stroke-linecap="round"/>' +
-        '<ellipse cx="49" cy="38" rx="21" ry="5" fill="#7a3b12"/>';
-      break;
-    case 'umbrella':
-      creature = '<path d="M14 52q37-40 74 0-12-8-18 2-8-10-19-2-11-8-19 2-6-10-18-2Z" fill="' + body + '" stroke="' + dark + '" stroke-width="2.4"/>' +
-        '<path d="M51 24v46q0 12-12 10" stroke="#fff3cf" stroke-width="4.4" fill="none" stroke-linecap="round"/>' +
-        '<path d="M24 66l-4 10M78 66l4 10M51 70v12" stroke="#bfe9ff" stroke-width="3" stroke-linecap="round"/>';
-      break;
-    case 'chili':
-      creature = '<path d="M34 30q40 4 44 34-2 22-26 24 22-30-18-58Z" fill="#c93b3b"/>' +
-        '<path d="M34 30q-2-12 10-16 2 10-4 18Z" fill="#5c8a35"/>' +
-        '<path d="M46 44q20 8 22 28" stroke="#ff9d8a" stroke-width="4" fill="none" stroke-linecap="round"/>';
-      break;
-    case 'book':
-      creature = '<path d="M26 26q13-7 25 0v48q-12-7-25 0Z" fill="#fff3cf" stroke="' + dark + '" stroke-width="2.4"/>' +
-        '<path d="M76 26q-13-7-25 0v48q12-7 25 0Z" fill="#f3dfae" stroke="' + dark + '" stroke-width="2.4"/>' +
-        '<path d="M33 38q8-3 12 0M33 48q8-3 12 0M57 38q8-3 12 0M57 48q8-3 12 0" stroke="' + dark + '" stroke-width="2.2"/>';
-      break;
-    case 'drum':
-      creature = '<ellipse cx="51" cy="34" rx="28" ry="10" fill="#fff3cf"/>' +
-        '<path d="M23 34v34q28 12 56 0V34q-28 12-56 0Z" fill="' + body + '"/>' +
-        '<path d="M23 44l14 14 14-14 14 14 14-14" stroke="' + dark + '" stroke-width="3" fill="none"/>' +
-        '<path d="M30 16l16 12M72 16L56 28" stroke="#e8b34d" stroke-width="4.4" stroke-linecap="round"/>';
-      break;
-    case 'storm':
-      creature = '<ellipse cx="42" cy="40" rx="24" ry="16" fill="#3a4a6e"/><ellipse cx="64" cy="36" rx="22" ry="15" fill="#2b3a5c"/>' +
-        '<path d="M52 50L40 74h11l-6 18 22-30H55l8-12Z" fill="#ffd94d" stroke="#b8860b" stroke-width="2"/>' +
-        '<path d="M28 62l-4 12M76 60l-4 12" stroke="#bfe9ff" stroke-width="3.4" stroke-linecap="round"/>';
-      break;
-    default:
-      creature = '<ellipse cx="51" cy="56" rx="24" ry="24" fill="' + body + '"/>' + eyes;
-  }
-  /* Painted pasar-malam scene behind every creature: suit-tinted night sky,
-     stars, moon, hanging lantern string, warung rooftops, wet-ground glow.
-     The creature sits in lantern light, not pasted on a flat box. */
-  const sky = {
-    lentera: ['#7a3c14', '#331a08'], daun: ['#2f5c26', '#12240e'],
-    hujan: ['#26547e', '#0d1e33'], bintang: ['#4a2f7a', '#170f33']
-  }[def.suit];
-  const gid = 'sky-' + def.id;
-  let stars = '';
-  for (let i = 0; i < 16; i++) {
-    const sx = (i * 37 + def.id.length * 11) % 118 + 1;
-    const sy = (i * 23 + 7) % 40 + 3;
-    stars += '<circle cx="' + sx + '" cy="' + sy + '" r="' + (0.7 + (i % 3) * 0.45) +
-      '" fill="#ffeec4" opacity="' + (0.35 + (i % 4) * 0.16) + '"/>';
-  }
-  const lanterns = [16, 42, 78, 104].map(function (lx, i) {
-    const ly = 9 + (i % 2) * 5;
-    const col = ['#ffb35c', '#ff7a6b', '#7ad9c2', '#ffd98a'][i];
-    return '<line x1="' + lx + '" y1="0" x2="' + lx + '" y2="' + (ly - 5) +
-      '" stroke="rgba(20,10,30,.8)" stroke-width="1.2"/>' +
-      '<ellipse cx="' + lx + '" cy="' + ly + '" rx="5.2" ry="6.4" fill="' + col + '"/>' +
-      '<ellipse cx="' + lx + '" cy="' + ly + '" rx="2.4" ry="3.4" fill="#fff6d8"/>' +
-      '<circle cx="' + lx + '" cy="' + ly + '" r="11" fill="' + col + '" opacity=".22"/>';
-  }).join('');
-  return '<svg viewBox="0 0 120 84" preserveAspectRatio="xMidYMid slice">' +
-    '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1">' +
-    '<stop offset="0" stop-color="' + sky[0] + '"/><stop offset="1" stop-color="' + sky[1] + '"/>' +
-    '</linearGradient>' +
-    '<radialGradient id="' + gid + '-glow" cx=".5" cy=".5" r=".5">' +
-    '<stop offset="0" stop-color="#ffe9b8" stop-opacity=".85"/>' +
-    '<stop offset=".55" stop-color="#ffca7a" stop-opacity=".28"/>' +
-    '<stop offset="1" stop-color="#ffca7a" stop-opacity="0"/></radialGradient></defs>' +
-    '<rect width="120" height="84" fill="url(#' + gid + ')"/>' + stars +
-    '<circle cx="104" cy="15" r="17" fill="url(#' + gid + '-glow)"/>' +
-    '<circle cx="104" cy="15" r="7.5" fill="#ffeec4"/>' +
-    '<path d="M0 62 L18 50 L38 58 L58 48 L80 57 L100 49 L120 56 L120 84 L0 84 Z" fill="rgba(10,6,24,.55)"/>' +
-    '<path d="M0 70 L26 60 L52 68 L78 59 L120 67 L120 84 L0 84 Z" fill="rgba(8,4,18,.72)"/>' +
-    lanterns +
-    '<circle cx="60" cy="46" r="38" fill="url(#' + gid + '-glow)"/>' +
-    '<ellipse cx="60" cy="78" rx="42" ry="6" fill="rgba(0,0,0,.5)"/>' +
-    '<ellipse cx="60" cy="77" rx="30" ry="3.6" fill="' + suit.edge + '" opacity=".35"/>' +
-    '<g transform="translate(9,-7)" style="filter:drop-shadow(0 5px 5px rgba(0,0,0,.55))">' +
-    creature + '</g>' +
-    '<rect width="120" height="84" fill="none" stroke="rgba(255,240,200,.28)" stroke-width="2"/>' +
-    '</svg>';
+  const spec = (LD.CARD_ART[def.id] || 'paladin-cahaya').split(' ');
+  return '<img class="artImg' + (spec[1] ? ' ' + spec[1] : '') +
+    '" src="assets/card-' + spec[0] + '.jpg" alt="" draggable="false">';
+};
+
+/* ---------- big numerals (revision 9) ----------
+   Fadli: orb medallions still ugly. Hearthstone pattern instead:
+   a large filled icon behind a huge outlined numeral, no orb,
+   no rim, no dome. Sword = ATK, heart-drop = HP, lantern = cost. */
+LD.bigIcon = function (kind) {
+  if (kind === 'atk') return '<svg class="bigIcon" viewBox="0 0 64 64" aria-hidden="true">' +
+    '<defs><linearGradient id="ldBlade" x1="0" y1="1" x2="1" y2="0">' +
+    '<stop offset="0" stop-color="#8a5a20"/><stop offset=".45" stop-color="#f6cf6b"/>' +
+    '<stop offset=".72" stop-color="#fff3cf"/><stop offset="1" stop-color="#d99a2b"/></linearGradient></defs>' +
+    '<path d="M14 50 L44 20 L58 6 L60 4 L58 18 L48 30 L22 54 Z" fill="url(#ldBlade)" ' +
+    'stroke="#2a1402" stroke-width="2.4" stroke-linejoin="round"/>' +
+    '<path d="M12 40 L24 52 L18 58 L6 46 Z" fill="#7a3c10" stroke="#2a1402" stroke-width="2.2" stroke-linejoin="round"/>' +
+    '<circle cx="9" cy="55" r="5" fill="#c41f1f" stroke="#2a1402" stroke-width="2"/></svg>';
+  if (kind === 'hp') return '<svg class="bigIcon" viewBox="0 0 64 64" aria-hidden="true">' +
+    '<defs><radialGradient id="ldHeart" cx=".38" cy=".26" r=".95">' +
+    '<stop offset="0" stop-color="#ffb3a0"/><stop offset=".38" stop-color="#f04a3a"/>' +
+    '<stop offset=".78" stop-color="#b81414"/><stop offset="1" stop-color="#6d0808"/></radialGradient></defs>' +
+    '<path d="M32 60 C14 46 5 36 5 24 C5 13 13 6 21.5 6 C27 6 30.6 9.2 32 13 ' +
+    'C33.4 9.2 37 6 42.5 6 C51 6 59 13 59 24 C59 36 50 46 32 60 Z" ' +
+    'fill="url(#ldHeart)" stroke="#2a0406" stroke-width="2.6" stroke-linejoin="round"/>' +
+    '<ellipse cx="21" cy="18" rx="7" ry="4.4" fill="rgba(255,255,255,.55)" transform="rotate(-24 21 18)"/></svg>';
+  return '<svg class="bigIcon" viewBox="0 0 64 64" aria-hidden="true">' +
+    '<defs><radialGradient id="ldLamp" cx=".5" cy=".42" r=".72">' +
+    '<stop offset="0" stop-color="#fff6d8"/><stop offset=".45" stop-color="#ffc95e"/>' +
+    '<stop offset=".82" stop-color="#e07c1e"/><stop offset="1" stop-color="#9c4a08"/></radialGradient></defs>' +
+    '<path d="M32 3 C46 10 52 20 52 32 C52 45 44 54 32 58 C20 54 12 45 12 32 ' +
+    'C12 20 18 10 32 3 Z" fill="#f2a83c" stroke="#2a1402" stroke-width="2.6"/>' +
+    '<path d="M32 5 C26 16 24 26 24 34 C24 44 27 52 32 57 M32 5 C38 16 40 26 40 34 ' +
+    'C40 44 37 52 32 57" fill="none" stroke="rgba(122,58,8,.75)" stroke-width="2.2"/></svg>';
+};
+LD.bigNum = function (kind, value) {
+  return LD.bigIcon(kind) + '<b class="bigNum">' + value + '</b>';
 };
 
 /* ---------- card DOM ---------- */
@@ -334,8 +153,8 @@ LD.cardHtml = function (def, opts) {
     stats = '<div class="stats"><span class="spellKind">JURUS</span></div>';
   } else {
     stats = '<div class="stats">' +
-      '<span class="stat atk' + (opts.atkBuffed ? ' buffed' : '') + '" title="Serangan">' + atk + '</span>' +
-      '<span class="stat hp' + (opts.wounded ? ' wounded' : '') + '" title="Nyawa">' + hp + '</span></div>';
+      '<span class="stat atk' + (opts.atkBuffed ? ' buffed' : '') + '" title="Serangan">' + LD.bigNum('atk', atk) + '</span>' +
+      '<span class="stat hp' + (opts.wounded ? ' wounded' : '') + '" title="Nyawa">' + LD.bigNum('hp', hp) + '</span></div>';
   }
   let status = '';
   if (opts.status && opts.status.length) {
@@ -350,7 +169,7 @@ LD.cardHtml = function (def, opts) {
     (opts.attrs || '') +
     ' style="--suitEdge:' + suit.edge + ';--suitInk:' + suit.ink + ';--artBg:' + suit.artBg +
     (opts.style || '') + '">' +
-    '<div class="cHead"><div class="cost" title="Biaya koin">' + def.cost + '</div>' +
+    '<div class="cHead"><div class="cost" title="Biaya koin">' + LD.bigNum('coin', def.cost) + '</div>' +
     '<div class="cName">' + def.name + '</div></div>' +
     '<div class="art">' + LD.cardArt(def) +
     (def.rare ? '<span class="rareTag">LANGKA</span>' : '') + status + '</div>' +
@@ -373,21 +192,29 @@ function portraitHtml(run, side, isFoe) {
     const bias = run.duel.opponent.deckBias
       .filter(function (s, i, a) { return a.indexOf(s) === i; })
       .map(function (s) { return LD.suitIcon(s); }).join('');
-    foot = '<div class="pFoot">Deck lawan ' + side.deck.length + ' kartu' +
+    foot = '<div class="pFoot"><div class="traitText">' + run.duel.opponent.trait + '</div>' +
+      'Deck lawan ' + side.deck.length + ' kartu' +
       '<div class="biasIcons" title="Suit andalan lawan">' + bias + '</div></div>';
   } else {
     const auras = LD.auraSuits(side);
+    const relicCount = (run.relics || []).length;
     foot = '<div class="pFoot">Deck ' + side.deck.length + ' · Buangan ' + side.discard.length +
+      '<br>Relic: ' + relicCount + ' aktif' +
       (auras.length
-        ? '<br>Aura aktif: ' + auras.map(function (s) { return LD.SUITS[s].name; }).join(', ')
+        ? '<br><span class="auraOn">Aura ' + auras.map(function (s) {
+            return LD.SUITS[s].name;
+          }).join(', ') + ' +1 HP</span>'
         : '<br>2 suit sama = aura +1 HP') + '</div>';
   }
+  const emblem = isFoe ? '' : '<div class="portraitEmblem">' +
+    LD.SUIT_ORDER.map(function (su) { return LD.suitIcon(su); }).join('') + '</div>';
   return LD.faceSvg(side.face) +
     '<div class="pName">' + side.name + '</div>' +
     '<div class="pTitle">' + side.title + '</div>' +
     '<div class="hpBar"><div class="hpFill" style="transform:scaleX(' + pct + ')"></div>' +
-    '<div class="hpText">HP ' + Math.max(0, side.hp) + ' / ' + side.maxHp + '</div></div>' +
-    foot +
+    '<div class="hpText"><span class="hpHeart"></span><b>' + Math.max(0, side.hp) +
+    '</b><span class="hpMax">/ ' + side.maxHp + '</span></div></div>' +
+    emblem + foot +
     (side.shield > 0 ? '<div class="shieldBadge">PERISAI ' + side.shield + '</div>' : '');
 }
 
@@ -405,8 +232,12 @@ function lanesHtml(run, side, isFoe) {
     if (targetable) cls += ' targetable';
     if (!isFoe && duel.laneCursor === lane && duel.selected >= 0) cls += ' targetable';
     let inner = '<div class="laneLabel">' + LD.LANE_NAMES[lane] + '</div>';
+    if (!c) {
+      inner += '<div class="laneEmblem">' + LD.suitIcon('lentera', 'laneEmblemIcon') +
+        '<span>' + LD.LANE_NAMES[lane] + '</span></div>';
+    }
     if (c) {
-      const effAtk = LD.effectiveAtk(duel, c);
+      const effAtk = LD.effectiveAtk(duel, c, side);
       inner += '<div class="slotCard" data-uid="' + c.uid + '">' +
         LD.cardHtml(c.def, {
           cls: 'small onBoard' + (isFoe ? ' foeCard' : ''),
@@ -424,8 +255,9 @@ function lanesHtml(run, side, isFoe) {
 LD.render = function (run) {
   const duel = run.duel;
   if (!duel) return;
-  $('weatherBanner').innerHTML = '<span class="wName">RONDE ' + duel.round + ' · ' +
-    duel.weather.name + ' — ' + duel.weather.text + '</span>';
+  $('weatherBanner').innerHTML = '<span class="wName"><span class="wRound">RONDE <b>' + duel.round +
+    '</b></span><span class="wSep"></span><span class="wWeather">' + duel.weather.name +
+    '</span><span class="wEffect">' + duel.weather.text + '</span></span>';
   $('progressPips').innerHTML = LD.OPPONENTS.map(function (o, i) {
     const cls = i < run.stage ? 'pip done' : (i === run.stage ? 'pip now' : 'pip');
     return '<span class="' + cls + '" title="' + o.name + '">' + (i + 1) + '</span>';
@@ -447,7 +279,7 @@ LD.render = function (run) {
   const heroCount = duel.hero.hand.length;
   /* Fan spacing: cards sit side by side with a real gap up to 5 cards;
      only a 6-7 card hand overlaps, and then just enough to fit. */
-  const cardW = 118, gapW = 10, availW = 748;
+  const cardW = 150, gapW = 12, availW = 830;
   const totalW = heroCount * cardW + Math.max(0, heroCount - 1) * gapW;
   const step = heroCount > 1 && totalW > availW
     ? gapW - Math.ceil((totalW - availW) / (heroCount - 1)) : gapW;
@@ -467,30 +299,42 @@ LD.render = function (run) {
   }).join('');
 
   if (duel.intent) {
+    const counterSuit = LD.beatenBy(duel.intent.suit);
     $('intentBox').innerHTML = '<div class="boxTitle">NIAT LAWAN</div>' +
       LD.suitIcon(duel.intent.suit, 'intentIcon') +
-      '<div class="intentMain">' + LD.SUITS[duel.intent.suit].name + '<br>ke ' +
-      LD.LANE_NAMES[duel.intent.lane] + '</div>' +
-      '<div class="intentSub">Counter: mainkan suit ' +
-      LD.SUITS[LD.beatenBy(duel.intent.suit)].name + ' di jalur itu.</div>' +
-      '<span class="counterPill">' + LD.suitIcon(LD.beatenBy(duel.intent.suit)) +
-      LD.SUITS[LD.beatenBy(duel.intent.suit)].name + ' +2 ATK</span>';
+      '<div class="intentMain">' + LD.SUITS[duel.intent.suit].name + '</div>' +
+      '<div class="intentLane">ke ' + LD.LANE_NAMES[duel.intent.lane] + '</div>' +
+      '<div class="intentSub">Counter di jalur itu:</div>' +
+      '<span class="counterPill">' + LD.suitIcon(counterSuit) +
+      LD.SUITS[counterSuit].name + ' +2 ATK</span>';
   }
 
   const coins = [];
   for (let i = 0; i < duel.hero.maxEnergy; i++) {
-    coins.push('<span class="coin' + (i < duel.hero.energy ? '' : ' spent') + '">K</span>');
+    coins.push('<span class="coin' + (i < duel.hero.energy ? '' : ' spent') + '"></span>');
   }
   const auras = LD.auraSuits(duel.hero);
+  const RELIC_SHORT = { 'lentera-pusaka': 'Lentera Pusaka', 'koin-emas': 'Koin Emas',
+    'payung-abadi': 'Payung Abadi', 'daun-penawar': 'Daun Penawar',
+    'bintang-penunjuk': 'Bintang Tunjuk', 'gendang-perang': 'Gendang Perang' };
+  const relicChips = (run.relics || []).map(function (id) {
+    const r = LD.RELIC_BY_ID[id];
+    return '<div class="relicChip" title="' + r.name + ' — ' + r.text + '">' +
+      LD.suitIcon(r.icon) + '<b>' + (RELIC_SHORT[id] || r.name) + '</b></div>';
+  }).join('');
   $('energyBox').innerHTML = '<div class="boxTitle">KOINMU</div>' +
-    '<div class="energyNum">' + duel.hero.energy + ' / ' + duel.hero.maxEnergy + '</div>' +
+    '<div class="energyNum"><b>' + duel.hero.energy + '</b><span>/ ' + duel.hero.maxEnergy + '</span></div>' +
     '<div class="coinRow">' + coins.join('') + '</div>' +
-    '<div class="deckInfo">Deck ' + duel.hero.deck.length + ' · Buangan ' +
-    duel.hero.discard.length + '</div>' +
     auras.map(function (s) {
       return '<span class="auraTag" style="background:' + LD.SUITS[s].edge + ';color:#fff">' +
         'AURA ' + LD.SUITS[s].name + ' +1 HP</span>';
-    }).join('');
+    }).join('') +
+    '<div class="energyEmblem">' + LD.suitIcon('lentera', 'energyEmblemIcon') + '</div>' +
+    '<div class="deckInfo">Deck ' + duel.hero.deck.length + ' · Buangan ' +
+    duel.hero.discard.length + '</div>' +
+    '<div class="relicTray"><div class="boxTitle relicTitle">RELIC AKTIF</div>' +
+    (relicChips || '<div class="relicEmpty">Menang duel untuk draft relic</div>') +
+    '</div>';
 
   $('suitWheel').innerHTML =
     LD.suitIcon('lentera', 'swIcon') + '<span class="beats">›</span>' +
@@ -663,22 +507,22 @@ LD.showTitle = function (run) {
   const foes = LD.OPPONENTS.map(function (o, i) {
     return '<div class="foeCardMini">' + LD.faceSvg(o.face) +
       '<h3>' + (i + 1) + '. ' + o.name + '</h3><p>' + o.title + ' · HP ' + o.hp +
-      '<br>“' + o.taunt + '”</p></div>';
+      '<br><b>' + o.trait + '</b><br>“' + o.taunt + '”</p></div>';
   }).join('');
   showScreen(
     '<div class="screen">' +
-    '<h1>LANTERN DUEL</h1><h2>PASAR MALAM</h2>' +
-    '<p class="tagline">Duel kartu 1 lawan 1 di pasar malam. Baca <b>niat lawan</b>, ' +
+    '<h1>LANTERN DUEL</h1><h2>TAKHTA KEGELAPAN</h2>' +
+    '<p class="tagline">Duel kartu 1 lawan 1 di kerajaan kegelapan: naga, iblis, ksatria, dan penyihir berebut takhta. Baca <b>niat lawan</b>, ' +
     'counter suit-nya di jalur yang tepat, manfaatkan <b>cuaca</b> dan <b>aura suit</b>, ' +
-    'lalu draft kartu langka di antara tiga lawan.</p>' +
+    'lalu draft <b>kartu langka + relic pasif</b> di antara tiga lawan.</p>' +
     '<div class="foeRow">' + foes + '</div>' +
     '<div class="howRow">' +
       '<div class="howCard"><h3>SUIT BERPUTAR</h3><p>Lentera › Daun › Hujan › Lentera. ' +
       'Suit unggul +2 ATK. Bintang liar +1 lawan semua, tapi mahal.</p></div>' +
       '<div class="howCard"><h3>3 JALUR, 1 KEPUTUSAN</h3><p>Makhluk menyerang jalur di depannya ' +
       'tiap akhir giliran. Jalur kosong = hero yang kena.</p></div>' +
-      '<div class="howCard"><h3>KOIN &amp; CUACA</h3><p>Koin naik tiap ronde (maks 8). ' +
-      'Cuaca menguatkan satu suit +1 ATK untuk kedua pihak.</p></div>' +
+      '<div class="howCard"><h3>DRAFT RELIC</h3><p>Menang duel: pilih kartu langka, lalu ' +
+      '1 dari 3 relic pasif. Relic aktif terus sampai akhir run.</p></div>' +
     '</div>' +
     '<button class="bigBtn" data-action="start" type="button">MULAI DUEL</button>' +
     '<p class="keysHint">Mouse: klik kartu lalu klik jalur · Keyboard: 1-5 pilih kartu, ' +
@@ -693,8 +537,9 @@ LD.showDraft = function (run) {
   showScreen(
     '<div class="screen">' +
     '<h1 style="font-size:52px">MENANG DUEL!</h1>' +
-    '<p class="tagline">' + LD.OPPONENTS[run.stage].name + ' menyerah. Pilih 1 kartu langka ' +
-    'untuk masuk deck-mu sebelum menghadapi <b>' + next.name + '</b> (' + next.title + ', HP ' + next.hp + ').</p>' +
+    '<p class="tagline">Langkah 1 dari 2: ' + LD.OPPONENTS[run.stage].name +
+    ' menyerah. Pilih 1 kartu langka untuk deck-mu, lalu pilih relic pasif ' +
+    'sebelum menghadapi <b>' + next.name + '</b> (' + next.title + ', HP ' + next.hp + ').</p>' +
     '<div class="draftRow">' + choices.map(function (def, i) {
       return '<div class="draftPick" data-action="draft" data-index="' + i + '" title="Pilih ' + def.name + '">' +
         LD.cardHtml(def, {}) + '</div>';
@@ -702,6 +547,35 @@ LD.showDraft = function (run) {
     '<p class="keysHint">Klik kartu, atau tekan 1 / 2 / 3</p>' +
     '</div>');
 };
+
+LD.showRelicDraft = function (run) {
+  const choices = LD.relicChoices(run);
+  run.relicIds = choices.map(r => r.id);
+  const next = LD.OPPONENTS[run.stage + 1];
+  showScreen(
+    '<div class="screen">' +
+    '<h1 style="font-size:52px">PILIH RELIC</h1>' +
+    '<p class="tagline">Langkah 2 dari 2: relic ini aktif di semua duel berikutnya. ' +
+    'Lawan selanjutnya <b>' + next.name + '</b> — ' + next.trait + '</p>' +
+    '<div class="relicRow">' + choices.map(function (r, i) {
+      const suit = LD.SUITS[r.suit];
+      return '<button class="relicPick" data-action="relic" data-index="' + i +
+        '" type="button" style="--suitEdge:' + suit.edge + '">' +
+        LD.suitIcon(r.icon, 'relicIcon') +
+        '<h3>' + r.name + '</h3><p>' + r.text + '</p>' +
+        '<span>Tekan ' + (i + 1) + '</span></button>';
+    }).join('') + '</div>' +
+    '<p class="keysHint">Klik relic, atau tekan 1 / 2 / 3</p>' +
+    '</div>');
+};
+
+function relicSummaryHtml(run) {
+  const owned = (run.relics || []).map(function (id) {
+    const r = LD.RELIC_BY_ID[id];
+    return '<span class="relicSummaryChip">' + LD.suitIcon(r.icon) + r.name + '</span>';
+  }).join('');
+  return owned ? '<div class="relicSummary">' + owned + '</div>' : '';
+}
 
 function statsHtml(run) {
   const s = run.stats;
@@ -720,10 +594,10 @@ function statsHtml(run) {
 LD.showWin = function (run) {
   showScreen(
     '<div class="screen">' +
-    '<h1 style="font-size:64px">RAJA PASAR MALAM!</h1>' +
-    '<p class="tagline">Ratu Lampion menyerahkan lentera terbesarnya. Tiga lawan tumbang, ' +
-    'pasar malam menyala untukmu malam ini.</p>' +
-    statsHtml(run) +
+    '<h1 style="font-size:64px">PENGUASA TAKHTA!</h1>' +
+    '<p class="tagline">Ratu Kegelapan tumbang dari takhta hitamnya. Tiga lawan tumbang, ' +
+    'takhta kegelapan kini milikmu.</p>' +
+    relicSummaryHtml(run) + statsHtml(run) +
     '<button class="bigBtn" data-action="restart" type="button">MAIN LAGI</button>' +
     '<p class="keysHint">Tekan R untuk main lagi</p>' +
     '</div>');
@@ -736,7 +610,7 @@ LD.showLoss = function (run) {
     '<h1 style="font-size:64px;color:#ff9d8a">LENTERAMU PADAM</h1>' +
     '<p class="tagline">' + foe.name + ' (' + foe.title + ') memenangkan duel ini. ' +
     '“' + foe.taunt + '” Baca niatnya, counter suit-nya, dan coba lagi.</p>' +
-    statsHtml(run) +
+    relicSummaryHtml(run) + statsHtml(run) +
     '<button class="bigBtn" data-action="restart" type="button">COBA LAGI</button>' +
     '<p class="keysHint">Tekan R untuk coba lagi</p>' +
     '</div>');
