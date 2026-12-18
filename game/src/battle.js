@@ -26,6 +26,11 @@ LD.beginRound = function (run, first) {
     side.energy = energy;
     for (const c of side.lanes) if (c) c.justPlayed = false;
   }
+  if (LD.hasRelic(run, 'koin-emas')) {
+    duel.hero.maxEnergy = Math.min(9, energy + 1);
+    duel.hero.energy = duel.hero.maxEnergy;
+  }
+  if (!first && LD.hasRelic(run, 'daun-penawar')) LD.healHero(run, duel.hero, 1);
   duel.selected = -1;
   LD.planIntent(run);
   const foeName = duel.opponent.name;
@@ -107,7 +112,10 @@ LD.castSpell = function (run, side, def, lane) {
   const enemy = side === run.duel.hero ? run.duel.foe : run.duel.hero;
   LD.audio.spell();
   switch (def.kind) {
-    case 'heal': LD.healHero(run, side, def.amount); break;
+    case 'heal':
+      LD.healHero(run, side, def.amount);
+      if (def.draw) for (let i = 0; i < def.draw; i++) LD.drawCard(side);
+      break;
     case 'shield':
       side.shield += def.amount;
       LD.fxOnPortrait(side, 'PERISAI +' + def.amount, 'info');
@@ -152,6 +160,10 @@ LD.playCard = function (run, side, handIndex, lane) {
     LD.castSpell(run, side, def, lane);
   } else {
     const creature = LD.makeCreature(def);
+    creature.isHero = side === duel.hero;
+    if (creature.isHero && def.cost >= 3 && LD.hasRelic(run, 'gendang-perang')) {
+      creature.shieldUp = true;
+    }
     side.lanes[lane] = creature;
     LD.audio.snap();
     applyOnPlay(run, side, def, lane);
@@ -192,13 +204,17 @@ async function sideAttacks(run, attacker, defender, isHeroSide) {
       continue;
     }
     const target = defender.lanes[lane];
-    let atk = LD.effectiveAtk(duel, c);
-    if (target) atk += LD.suitBonus(c.def.suit, target.def.suit);
+    let atk = LD.effectiveAtk(duel, c, attacker);
+    let bonus = 0;
+    if (target) {
+      bonus = LD.suitBonus(c.def.suit, target.def.suit);
+      if (bonus > 0 && isHeroSide && LD.hasRelic(run, 'bintang-penunjuk')) bonus += 1;
+      atk += bonus;
+    }
     LD.fxLunge(c, isHeroSide);
     await LD.sleep(300);
     if (target) {
-      const bonus = LD.suitBonus(c.def.suit, target.def.suit);
-      if (bonus > 0) LD.fxOnCreature(target, 'SUIT +' + bonus + '!', 'info');
+      if (bonus > 0) LD.fxOnCreature(target, 'COUNTER +' + bonus + '!', 'info');
       LD.damageCreature(run, defender, lane, atk, c.def);
     } else {
       LD.damageHero(run, defender, atk);
@@ -215,9 +231,14 @@ function poisonTicks(run) {
     for (let lane = 0; lane < 3; lane++) {
       const c = side.lanes[lane];
       if (c && c.poison > 0) {
-        LD.fxOnCreature(c, 'RACUN -' + c.poison, 'dmg');
+        let tick = c.poison;
+        if (side === duel.hero && LD.hasRelic(run, 'daun-penawar')) {
+          tick = Math.max(0, tick - 1);
+        }
+        if (tick <= 0) continue;
+        LD.fxOnCreature(c, 'RACUN -' + tick, 'dmg');
         /* Poison slips past shields: it is already inside. */
-        c.hp -= c.poison;
+        c.hp -= tick;
         if (c.hp <= 0) {
           side.lanes[lane] = null;
           side.discard.push(c.def.id);
@@ -256,7 +277,7 @@ LD.endHeroTurn = async function (run) {
     const def = LD.CARD_BY_ID[duel.foe.hand[move.handIndex]];
     LD.playCard(run, duel.foe, move.handIndex, move.lane);
     LD.say(run, duel.opponent.name + ' memainkan ' + def.name + '.',
-      move.lane >= 0 ? 'Di ' + LD.LANE_NAMES[move.lane].toLowerCase() + '.' : 'Jurus pasar malam!');
+      move.lane >= 0 ? 'Di ' + LD.LANE_NAMES[move.lane].toLowerCase() + '.' : 'Jurus kegelapan!');
     LD.render(run);
     plays++;
     await LD.sleep(560);
@@ -310,8 +331,27 @@ LD.draftChoices = function () {
   return LD.rng.shuffle(LD.RARES.slice()).slice(0, 3);
 };
 
+/* Two-step reward between duels: rare card first, then a passive relic.
+   Both choices carry into every later duel of the run. */
 LD.pickDraft = function (run, cardId) {
   run.deckIds.push(cardId);
+  run.draftIds = null;
+  LD.audio.draft();
+  run.phase = 'relic';
+  LD.showRelicDraft(run);
+};
+
+LD.relicChoices = function (run) {
+  const owned = run.relics || [];
+  return LD.rng.shuffle(LD.RELICS.filter(r => !owned.includes(r.id))).slice(0, 3);
+};
+
+LD.pickRelic = function (run, relicId) {
+  if (!run.relics) run.relics = [];
+  if (LD.RELIC_BY_ID[relicId] && !run.relics.includes(relicId)) {
+    run.relics.push(relicId);
+  }
+  run.relicIds = null;
   run.stage += 1;
   LD.audio.draft();
   LD.hideOverlay();
