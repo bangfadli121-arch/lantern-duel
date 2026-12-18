@@ -358,3 +358,1567 @@ html,body{width:100%;height:100%;overflow:hidden;background:#07060f;
 .portrait .pFoot{font-size:11.5px}
 #messageLog{font-size:16.5px;background:rgba(20,12,30,.72)}
 .handCount{position:relative;z-index:6}
+
+/* Visual revision 3 (18 Dec rebuild): woven teal-indigo pasar mat instead
+   of the brown board, bigger board cards and stats for thumbnail reading,
+   oversized intent panel, relic tray in the energy box, solid message
+   panel, and draft screens for the new relic choice. */
+#table{left:78px;right:78px;top:50px;bottom:8px;
+  background:
+    radial-gradient(ellipse 74% 54% at 50% 44%,rgba(255,196,116,.30),transparent 62%),
+    radial-gradient(circle at 50% 50%,transparent 118px,rgba(255,217,138,.20) 119px,rgba(255,217,138,.20) 122px,transparent 123px),
+    radial-gradient(circle at 50% 50%,transparent 172px,rgba(122,217,194,.14) 173px,rgba(122,217,194,.14) 176px,transparent 177px),
+    repeating-linear-gradient(45deg,rgba(255,217,138,.055) 0 12px,transparent 12px 28px),
+    repeating-linear-gradient(-45deg,rgba(0,0,0,.14) 0 12px,transparent 12px 28px),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 2px,transparent 2px 64px),
+    linear-gradient(180deg,#1d4a4a 0%,#27355c 34%,#33224e 68%,#47263a 100%);
+  border-color:#17102b;
+  box-shadow:0 26px 54px rgba(0,0,0,.78),0 0 0 3px rgba(255,196,110,.30),
+    inset 0 0 0 2px rgba(255,217,138,.20),inset 0 0 110px rgba(0,0,0,.62)}
+.zone{gap:10px;padding:6px 12px}
+.portrait,#intentBox,#energyBox{width:138px;flex:0 0 138px}
+.portrait .face{width:112px;height:100px}
+.portrait .pName{font-size:15px}
+.portrait .pTitle{font-size:11.5px}
+.hpBar{height:22px}
+.hpText{font-size:14px}
+.portrait .pFoot{font-size:11.5px;padding:6px 7px 8px}
+.traitText{color:#ffd98a;font-size:11px;line-height:1.3;margin-bottom:4px}
+.auraOn{color:#ffe9a8}
+.foeHand{min-height:44px}
+.cardBack{width:46px;height:62px}
+.handCount{font-size:14px;padding:5px 14px}
+.lanes{gap:14px}
+.lane{width:208px;height:154px;border-color:rgba(255,226,170,.38);
+  background:
+    radial-gradient(ellipse 84% 74% at 50% 58%,rgba(255,196,116,.20),rgba(0,0,0,.34) 80%),
+    linear-gradient(180deg,rgba(10,20,40,.34),rgba(0,0,0,.42))}
+.lane .laneLabel{top:auto;bottom:6px;left:8px;transform:none;font-size:10.5px}
+.lane.intentLane::before{bottom:6px;left:auto;right:8px;transform:none;font-size:10.5px;padding:3px 10px}
+.card{width:124px;height:168px}
+.card.small{width:140px;height:148px}
+.card.small .cHead{flex-basis:38px}
+.card.small .cost{flex-basis:29px;width:29px;height:29px;font-size:16px}
+.card .cName{font-size:14px}
+.card.small .cName{font-size:14px}
+.card .suitTag{font-size:11.5px}
+.card.small .suitTag{font-size:11.5px}
+.card .suitIcon{width:18px;height:18px;flex-basis:18px}
+.card .cText{font-size:11.5px;line-height:1.3;margin:3px 30px 0;min-height:26px}
+.stat{width:34px;height:34px;font-size:18px}
+.card.onBoard .stat{width:32px;height:32px;font-size:16px}
+.card.onBoard .stats{bottom:45px;left:11px;right:11px}
+.heroHand{min-height:174px}
+.card.inHand:hover{transform:rotate(0deg) translateY(-16px) scale(1.10)}
+.card.inHand.selected{transform:rotate(0deg) translateY(-12px) scale(1.06)}
+#midBar{min-height:54px;padding:2px 12px;gap:14px}
+#suitWheel{font-size:12.5px;padding:6px 16px}
+#suitWheel .swIcon{width:30px;height:30px}
+#messageLog{font-size:16.5px;background:linear-gradient(180deg,rgba(24,16,44,.92),rgba(12,8,28,.92));
+  border-color:rgba(255,217,138,.45);box-shadow:0 8px 20px rgba(0,0,0,.5)}
+#messageLog small{font-size:12.5px}
+#endTurnBtn{padding:10px 26px;font-size:17px}
+#intentBox,#energyBox{display:flex;flex-direction:column;align-items:center}
+#intentBox{justify-content:center}
+#intentBox .boxTitle,#energyBox .boxTitle{font-size:11.5px}
+#intentBox .intentIcon{width:48px;height:48px;margin-top:6px}
+#intentBox .intentMain{font-size:21px;line-height:1.15;margin-top:4px}
+#intentBox .intentLane{font-size:17px;font-weight:900;color:#ffd98a;line-height:1.25}
+#intentBox .intentSub{font-size:12px;margin-top:7px}
+.counterPill{font-size:13px;padding:5px 13px 5px 8px;margin-top:6px}
+.counterPill svg{width:20px;height:20px}
+#energyBox .energyNum{font-size:30px}
+.coin{width:23px;height:23px}
+.auraTag{font-size:11px;padding:3px 10px}
+.relicTray{margin-top:auto;width:100%;padding-top:8px;border-top:1px solid rgba(255,217,138,.35)}
+.relicTitle{color:#c9a7ff!important;margin-bottom:6px}
+.relicChip{display:flex;align-items:center;gap:7px;text-align:left;width:100%;
+  background:linear-gradient(180deg,rgba(88,58,140,.55),rgba(36,22,64,.75));
+  border:1px solid rgba(201,167,255,.65);border-radius:12px;padding:6px 8px;margin-top:5px;
+  box-shadow:0 5px 12px rgba(0,0,0,.45)}
+.relicChip svg{width:28px;height:28px;flex:0 0 28px;filter:drop-shadow(0 0 7px rgba(255,190,90,.8))}
+.relicChip b{display:block;font-size:12px;color:#ffe9b8;line-height:1.15}
+.relicChip small{display:block;font-size:10.5px;color:#e2d2f7;font-weight:700;line-height:1.25;margin-top:2px}
+.relicEmpty{font-size:11px;color:#d9c6f2;font-weight:700;line-height:1.35;padding:2px 4px 4px}
+.relicRow{display:flex;gap:24px;margin-top:30px}
+.relicPick{width:252px;border-radius:20px;padding:24px 22px 20px;cursor:pointer;color:#f5e9d2;
+  font-family:inherit;text-align:center;
+  background:linear-gradient(180deg,rgba(52,34,84,.96),rgba(24,16,44,.96));
+  border:3px solid var(--suitEdge);
+  box-shadow:0 16px 34px rgba(0,0,0,.65),0 0 28px rgba(255,190,90,.28),
+    inset 0 1px 0 rgba(255,240,200,.3);transition:transform .18s ease,box-shadow .18s ease}
+.relicPick:hover{transform:translateY(-12px) scale(1.03);
+  box-shadow:0 26px 44px rgba(0,0,0,.7),0 0 42px rgba(255,200,110,.65)}
+.relicPick .relicIcon{width:74px;height:74px;filter:drop-shadow(0 0 16px rgba(255,190,90,.9))}
+.relicPick h3{font-size:21px;color:#ffe9b8;margin-top:12px;line-height:1.2}
+.relicPick p{font-size:15px;line-height:1.45;color:#f3e7cb;font-weight:700;margin-top:9px;min-height:66px}
+.relicPick span{display:inline-block;margin-top:8px;font-size:12px;font-weight:900;letter-spacing:1.5px;
+  color:#3a1d05;background:linear-gradient(180deg,#ffe2a0,#f0a24a);border-radius:999px;padding:4px 14px}
+.relicSummary{display:flex;gap:12px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.relicSummaryChip{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:900;color:#ffe9b8;
+  background:rgba(52,34,84,.92);border:1.5px solid rgba(201,167,255,.7);border-radius:999px;padding:6px 16px 6px 10px}
+.relicSummaryChip svg{width:24px;height:24px}
+.foeCardMini{width:224px}
+.howCard{width:272px}
+/* Revision 3b: fit the whole table in frame — smaller portrait faces,
+   fixed foe zone height, compact relic chip, hand text clear of stats,
+   lane tags that never hide behind board cards. */
+#foeZone{flex:0 0 216px}
+#heroZone{flex:1;min-height:0}
+.portrait .face{width:92px;height:84px;margin-top:6px}
+.portrait .pName{font-size:14px;padding-top:4px}
+.hpBar{margin-top:5px}
+.traitText{font-size:10.5px}
+.heroHand{min-height:166px}
+.card{height:162px}
+.card.inHand .cFoot{padding-bottom:35px}
+.card .cText{margin:3px 6px 0;min-height:24px}
+.card.spell .cText{margin-bottom:0}
+.lane .laneLabel{display:none}
+.lane:not(:has(.slotCard)) .laneLabel{display:block;bottom:10px;left:50%;
+  transform:translateX(-50%);font-size:12px;padding:4px 16px;
+  color:#ffe9b8;background:rgba(20,12,36,.85)}
+.lane.intentLane::before{top:-11px;bottom:auto;right:12px;z-index:6;
+  background:linear-gradient(180deg,#c93b3b,#8f2424);color:#fff;
+  border-color:#ffb59d;box-shadow:0 4px 12px rgba(0,0,0,.55)}
+.relicChip{padding:5px 7px}
+.relicChip svg{width:24px;height:24px;flex-basis:24px}
+.relicChip b{font-size:11.5px}
+.relicChip small{font-size:10px}
+#intentBox .intentIcon{width:54px;height:54px}
+
+/* ============================================================
+   Visual revision 4 (18 Dec, fadli verdict "masih jelek"):
+   wayang-lacquer overhaul. Dark lacquered cards with gold trim
+   and arched art windows, batik kawung mat, arched stall lanes,
+   bust portraits, one-line relic chips, serif display type.
+   ============================================================ */
+.brand,.screen h1,.screen h2,.card .cName,.portrait .pName,.bigBtn,
+#endTurnBtn,#intentBox .intentMain,.foeCardMini h3,.relicPick h3{
+  font-family:Georgia,"Palatino Linotype","Book Antiqua",serif}
+
+/* --- backdrop margins richer --- */
+.lantern{box-shadow:0 0 34px 12px var(--glow)}
+
+/* --- top bar --- */
+#topBar{background:linear-gradient(180deg,rgba(8,6,22,.96),rgba(8,6,22,.55) 80%,transparent)}
+.brand{font-size:25px;letter-spacing:4px;
+  background:linear-gradient(180deg,#fff3cf,#f0c46a 55%,#c98d1d);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.8))}
+#weatherBanner .wName{border-color:rgba(255,217,138,.75);
+  background:linear-gradient(180deg,#3a2560,#1a1032);
+  box-shadow:0 6px 18px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,240,200,.35),0 0 22px rgba(255,180,90,.25)}
+.pip{background:radial-gradient(circle at 38% 30%,#4a3578,#1a1032 72%)}
+.pip.now{box-shadow:0 0 18px rgba(255,190,90,1)}
+
+/* --- batik kawung mat with gold double border --- */
+#table{
+  background:
+    radial-gradient(ellipse 76% 56% at 50% 42%,rgba(255,196,116,.34),transparent 62%),
+    radial-gradient(circle at 50% 50%,transparent 30px,rgba(255,217,138,.10) 31px,transparent 33px),
+    radial-gradient(circle at 50% 50%,transparent 30px,rgba(122,217,194,.08) 31px,transparent 33px),
+    repeating-linear-gradient(45deg,rgba(255,217,138,.04) 0 12px,transparent 12px 28px),
+    repeating-linear-gradient(-45deg,rgba(0,0,0,.16) 0 12px,transparent 12px 28px),
+    linear-gradient(180deg,#17403f 0%,#1f2c52 32%,#2e1e4a 66%,#3d1e36 100%);
+  background-size:auto,64px 64px,64px 64px,auto,auto,auto;
+  background-position:0 0,0 0,32px 32px,0 0,0 0,0 0;
+  border:4px solid #120c26;border-radius:30px;
+  box-shadow:0 30px 60px rgba(0,0,0,.82),0 0 0 2px rgba(232,179,77,.55),
+    inset 0 0 0 2px rgba(255,217,138,.22),inset 0 0 120px rgba(0,0,0,.66)}
+#table::after{content:"";position:absolute;inset:9px;border:1.5px solid rgba(232,179,77,.42);
+  border-radius:22px;pointer-events:none;z-index:1;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}
+.zone{position:relative;z-index:2}
+#midBar{position:relative;z-index:2}
+#heroZone .zoneMain{justify-content:flex-end;gap:8px}
+#foeZone .zoneMain{justify-content:flex-start;gap:6px}
+
+/* --- portraits: bust fills the plate --- */
+.portrait,#intentBox,#energyBox{
+  background:linear-gradient(180deg,#2e1e4a,#150e2c 72%);
+  border:2px solid rgba(232,179,77,.75);border-radius:64px 64px 18px 18px;
+  box-shadow:0 14px 30px rgba(0,0,0,.65),inset 0 0 0 2px rgba(255,217,138,.16),
+    inset 0 -36px 44px rgba(0,0,0,.5)}
+.portrait .face{width:calc(100% - 14px);height:116px;margin-top:8px;
+  border-radius:52px 52px 12px 12px;
+  box-shadow:0 8px 20px rgba(0,0,0,.6),0 0 0 2px rgba(232,179,77,.55),0 0 26px rgba(255,180,90,.30)}
+.portrait .pName{font-size:15.5px;color:#ffe9b8;letter-spacing:.6px}
+.portrait .pTitle{font-size:11.5px;color:#cdb8e8}
+.hpBar{border-color:rgba(255,226,170,.55)}
+.hpFill{background:linear-gradient(180deg,#ffc98a,#e85a3c 48%,#a81f1f)}
+.portrait .pFoot{font-size:11.5px;color:#e8dcf7}
+.traitText{font-size:11.5px;color:#ffd98a}
+.shieldBadge{top:10px;right:8px}
+
+/* --- foe hand backs: batik lacquer --- */
+.cardBack{background:
+    radial-gradient(circle at 50% 42%,rgba(255,240,200,1) 0 6px,rgba(255,170,80,.85) 7px 13px,transparent 14px),
+    radial-gradient(circle at 50% 42%,transparent 17px,rgba(232,179,77,.8) 18px,transparent 20px),
+    repeating-linear-gradient(45deg,rgba(255,217,138,.13) 0 5px,transparent 5px 11px),
+    repeating-linear-gradient(-45deg,rgba(255,217,138,.08) 0 5px,transparent 5px 11px),
+    linear-gradient(160deg,#3a2560,#170f33 74%);
+  border:2px solid #e8b34d;border-radius:26px 26px 9px 9px}
+.handCount{background:linear-gradient(180deg,#2e1e4a,#150e2c);border-color:rgba(232,179,77,.7)}
+
+/* --- lanes: arched stall slots, emblem when empty --- */
+.lane{border-radius:78px 78px 18px 18px;border:2px solid rgba(232,179,77,.45);
+  background:
+    radial-gradient(ellipse 86% 76% at 50% 60%,rgba(255,196,116,.24),rgba(0,0,0,.36) 82%),
+    repeating-linear-gradient(45deg,rgba(255,217,138,.05) 0 10px,transparent 10px 24px),
+    linear-gradient(180deg,rgba(16,26,52,.5),rgba(0,0,0,.46));
+  box-shadow:inset 0 4px 18px rgba(0,0,0,.7),inset 0 0 0 2px rgba(255,226,170,.12),
+    0 3px 0 rgba(255,220,160,.12)}
+.laneEmblem{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:7px;opacity:.92}
+.laneEmblemIcon{width:52px;height:52px;opacity:.55;
+  filter:drop-shadow(0 0 16px rgba(255,180,90,.75))}
+.laneEmblem span{font-size:12px;font-weight:900;letter-spacing:3px;color:rgba(255,233,184,.88);
+  text-shadow:0 2px 6px rgba(0,0,0,.85)}
+.lane .laneLabel{display:none!important}
+.lane.intentLane{border-color:rgba(255,140,110,1);
+  box-shadow:0 0 0 2px rgba(255,110,90,.4),0 0 34px rgba(255,90,70,.45) inset,
+    inset 0 4px 18px rgba(0,0,0,.6)}
+.lane.intentLane .laneEmblemIcon{opacity:.85}
+.lane.targetable{border-color:#ffe9b8}
+
+/* --- cards: dark lacquer, gold trim, arched art --- */
+.card{border:2px solid var(--suitEdge);border-radius:16px;color:#f5e9d2;
+  background:
+    radial-gradient(circle at 50% -10%,rgba(255,220,150,.30),transparent 55%),
+    repeating-linear-gradient(45deg,rgba(255,217,138,.045) 0 8px,transparent 8px 20px),
+    linear-gradient(168deg,#2e2148 0%,#1d1436 46%,#120c26 100%);
+  box-shadow:0 14px 28px rgba(0,0,0,.68),inset 0 0 0 1.5px rgba(232,179,77,.5),
+    inset 0 -22px 30px rgba(0,0,0,.55)}
+.card.onBoard{box-shadow:0 10px 22px rgba(0,0,0,.62),inset 0 0 0 1.5px rgba(232,179,77,.5)}
+.card.onBoard.foeCard{box-shadow:0 10px 22px rgba(0,0,0,.62),0 0 0 2px rgba(255,120,95,.6),
+  inset 0 0 0 1.5px rgba(232,179,77,.5)}
+.cHead{background:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,.55));
+  box-shadow:inset 0 -1.5px 0 rgba(232,179,77,.65),inset 0 1px 0 rgba(255,240,200,.28)}
+.card .cName{color:#ffe9b8;font-size:14px;letter-spacing:.3px;
+  text-shadow:0 1px 4px rgba(0,0,0,.9),0 0 14px rgba(255,190,90,.35)}
+.card .cost{background:radial-gradient(circle at 38% 28%,#fff3c4,#f2c14e 55%,#b57a16);
+  border-color:#5c3a08;box-shadow:0 3px 8px rgba(0,0,0,.65),0 0 12px rgba(255,200,90,.55),
+  inset 0 -3px 5px rgba(120,70,10,.6)}
+.card .art{margin:5px 6px 0;border:1.5px solid rgba(232,179,77,.75);
+  border-radius:52px 52px 10px 10px;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),0 4px 12px rgba(0,0,0,.55)}
+.card.small .art{border-radius:58px 58px 10px 10px}
+.cFoot{padding:5px 7px 7px}
+.card .suitTag{background:linear-gradient(180deg,#241739,#120c26);color:#ffe9b8;
+  border:1.5px solid var(--suitEdge);box-shadow:0 3px 9px rgba(0,0,0,.55),
+  inset 0 1px 0 rgba(255,240,200,.3);font-size:11.5px}
+.card .cText{color:#e8dcf7;font-size:11.5px;font-weight:700;
+  text-shadow:0 1px 3px rgba(0,0,0,.85)}
+.statusChip{font-size:11px;padding:2px 9px}
+.rareTag{font-size:10.5px;top:6px;left:6px}
+.stat{border-radius:12px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+  border:none;width:36px;height:38px;font-size:18px}
+.card.onBoard .stat{width:34px;height:36px;font-size:17px}
+.stat.atk{background:linear-gradient(180deg,#ffc98a,#e07c2b 55%,#8f3c10)}
+.stat.hp{background:linear-gradient(180deg,#ffb3b3,#d64545 55%,#7c1d1d)}
+.stat.wounded{background:linear-gradient(180deg,#c9a0c9,#6d3a5c 55%,#33192a)}
+.card.rare{border-color:#ffd94d;
+  box-shadow:0 14px 30px rgba(0,0,0,.7),0 0 32px rgba(255,205,70,.85),
+  inset 0 0 0 1.5px rgba(255,233,168,.8)}
+.card .spellKind{font-size:11px}
+
+/* hand: safe margin from the mat edge, clear hover/selection */
+.heroHand{min-height:178px;padding-bottom:14px}
+.card.inHand{transform:rotate(var(--tilt,0deg)) translateY(calc(2px + var(--arc,0px)))}
+.card.inHand:hover{transform:rotate(0deg) translateY(-20px) scale(1.12);
+  box-shadow:0 30px 48px rgba(0,0,0,.78),0 0 36px rgba(255,200,110,.75),
+  inset 0 0 0 1.5px rgba(255,233,168,.9)}
+.card.inHand.selected{transform:rotate(0deg) translateY(-16px) scale(1.08);
+  box-shadow:0 32px 52px rgba(0,0,0,.8),0 0 0 3px #ffd94d,0 0 48px rgba(255,200,110,1)}
+
+/* --- mid bar / intent / energy: lacquer panels --- */
+#suitWheel{background:linear-gradient(180deg,#2e1e4a,#150e2c);border-color:rgba(232,179,77,.7);
+  box-shadow:0 8px 20px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,240,200,.3)}
+#messageLog{background:linear-gradient(180deg,rgba(36,23,57,.96),rgba(16,11,34,.96));
+  border:1.5px solid rgba(232,179,77,.6);border-radius:18px;
+  box-shadow:0 10px 24px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,240,200,.28)}
+#endTurnBtn{border-color:#ffe9b8;border-radius:18px;
+  background:linear-gradient(180deg,#ffe9b8,#f0a24a 55%,#c96a1e);
+  box-shadow:0 12px 26px rgba(0,0,0,.65),0 0 32px rgba(255,170,70,.65),
+  inset 0 1px 0 rgba(255,255,255,.8)}
+#endTurnBtn span{font-size:11px}
+#intentBox{border-color:rgba(255,150,120,.85);justify-content:center;gap:1px}
+#intentBox .boxTitle,#energyBox .boxTitle{letter-spacing:2.6px}
+#intentBox .intentIcon{width:62px;height:62px;padding:9px;border-radius:50%;
+  background:radial-gradient(circle at 50% 38%,rgba(255,220,150,.34),rgba(20,12,36,.9) 72%);
+  border:2px solid rgba(255,190,140,.85);
+  box-shadow:0 0 26px rgba(255,150,80,.65),inset 0 0 18px rgba(255,180,90,.4)}
+#intentBox .intentMain{font-size:23px;letter-spacing:1px}
+#intentBox .intentLane{font-size:18px}
+.counterPill{font-size:13.5px}
+#energyBox .energyNum{font-size:32px;color:#ffe9b8;text-shadow:0 0 18px rgba(255,190,90,.55)}
+.coin{width:24px;height:24px;font-size:11px}
+.auraTag{font-size:11px}
+.relicTray{border-top-color:rgba(232,179,77,.45)}
+.relicChip{flex-direction:row;align-items:center;gap:8px;height:36px;padding:4px 10px;
+  border-radius:999px;background:linear-gradient(180deg,rgba(88,58,140,.6),rgba(30,19,56,.85));
+  border:1.5px solid rgba(201,167,255,.75)}
+.relicChip svg{width:26px;height:26px;flex-basis:26px}
+.relicChip b{font-size:12.5px;white-space:nowrap;color:#ffe9b8}
+.relicEmpty{font-size:11.5px}
+
+/* --- overlay screens senada --- */
+.screen{background:
+    radial-gradient(ellipse 60% 46% at 18% 12%,rgba(255,160,70,.20),transparent 62%),
+    radial-gradient(ellipse 60% 46% at 84% 10%,rgba(255,120,100,.16),transparent 62%),
+    radial-gradient(ellipse 80% 74% at 50% 44%,rgba(30,19,56,.66),rgba(6,4,16,.95) 86%)}
+.screen h1{background:linear-gradient(180deg,#fff6d8,#f0c46a 52%,#c98d1d);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 14px rgba(0,0,0,.85)) drop-shadow(0 0 34px rgba(255,160,60,.45))}
+.screen h2{letter-spacing:12px;color:#ffe9b8}
+.foeCardMini,.howCard,.statBox,.relicPick{
+  background:linear-gradient(180deg,#2e1e4a,#150e2c 76%);
+  border:2px solid rgba(232,179,77,.65);border-radius:64px 64px 18px 18px;
+  box-shadow:0 18px 38px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,240,200,.3)}
+.foeCardMini{width:232px;padding:14px}
+.foeCardMini .face{width:100%;height:118px;border-radius:52px 52px 12px 12px;
+  box-shadow:0 8px 20px rgba(0,0,0,.6),0 0 0 2px rgba(232,179,77,.55)}
+.foeCardMini h3{font-size:17px}
+.foeCardMini p{font-size:12.5px}
+.howCard{border-radius:18px;border-top:4px solid #e8b34d}
+.bigBtn{background:linear-gradient(180deg,#ffe9b8,#f0a24a 55%,#c96a1e);border-radius:20px}
+.draftPick .card{border-radius:20px}
+.draftPick .card .art{border-radius:76px 76px 12px 12px}
+.relicPick{border-color:var(--suitEdge)}
+.relicPick .relicIcon{padding:12px;border-radius:50%;
+  background:radial-gradient(circle at 50% 38%,rgba(255,220,150,.32),rgba(20,12,36,.9) 72%);
+  border:2px solid rgba(232,179,77,.8);box-shadow:0 0 30px rgba(255,180,90,.55)}
+.statBox{border-radius:18px}
+.keysHint{font-size:13px}
+
+/* Revision 4b: fit pass — exact zone heights, uncropped portraits,
+   taller art windows, no overlap anywhere at 1280x720. */
+#foeZone{flex:0 0 222px;padding-top:8px}
+#midBar{min-height:50px;flex:0 0 50px}
+#suitWheel{flex:0 0 auto}
+#messageLog{font-size:15.5px;padding:5px 14px}
+#messageLog small{font-size:12px}
+.portrait .face{width:98px;height:104px;margin-top:7px;border-radius:46px 46px 12px 12px}
+.portrait .pName{font-size:14.5px;padding-top:4px}
+.portrait .pTitle{font-size:11px}
+.hpBar{height:20px;margin-top:4px}
+.hpText{font-size:13px}
+.portrait .pFoot{font-size:11px;padding:4px 6px 7px;line-height:1.35}
+.traitText{font-size:11px;margin-bottom:2px}
+.foeHand{min-height:40px}
+.cardBack{width:44px;height:58px;border-radius:18px 18px 8px 8px}
+.lane{height:148px}
+.card.small{width:140px;height:146px}
+.card.small .cHead{flex-basis:34px}
+.card.onBoard .cFoot{padding:4px 6px 6px}
+.card.onBoard .stats{bottom:40px}
+.card{height:164px}
+.heroHand{min-height:176px;padding-bottom:10px}
+.card.inHand .cFoot{padding-bottom:42px}
+.card .cText{min-height:22px}
+.card .statusRow{right:auto;left:6px;top:8px;align-items:flex-start}
+.rareTag{top:10px;left:10px}
+#intentBox .intentIcon{width:56px;height:56px;padding:6px}
+#intentBox .intentMain{font-size:20px}
+#intentBox .intentLane{font-size:15px;letter-spacing:.2px}
+#intentBox .boxTitle,#energyBox .boxTitle{font-size:11px;letter-spacing:2px}
+.brand{background:linear-gradient(180deg,#fff6d8,#ffd98a 55%,#e8a83c);
+  -webkit-background-clip:text;background-clip:text}
+.foeCardMini .face{width:104px;height:110px;margin:0 auto;border-radius:46px 46px 12px 12px}
+
+/* Revision 4c: hand art window restored (stats overlay art like board),
+   tall hero/energy plates filled with emblems, relic chip fits. */
+.lane{height:156px}
+.card{height:168px}
+.heroHand{min-height:182px;padding-bottom:12px}
+.card.inHand .cFoot{padding:5px 7px 7px}
+.card.inHand .stats{bottom:66px;left:10px;right:10px}
+.card.spell.inHand .stats{justify-content:center}
+.draftPick .card .stats{bottom:72px;left:14px;right:14px}
+.draftPick .card .cText{margin:5px 8px 0}
+.laneEmblemIcon{width:58px;height:58px;padding:10px;border-radius:50%;opacity:.92;
+  background:radial-gradient(circle at 50% 42%,rgba(255,220,150,.38),rgba(20,12,36,.55) 74%);
+  border:1.5px solid rgba(232,179,77,.65);
+  filter:drop-shadow(0 0 20px rgba(255,180,90,.9))}
+.shieldBadge{top:114px;right:6px}
+.portraitEmblem{display:flex;gap:9px;justify-content:center;margin:auto 0;padding:14px 0}
+.portraitEmblem svg{width:30px;height:30px;filter:drop-shadow(0 0 10px rgba(255,190,90,.75))}
+#heroPortrait .pFoot{margin-top:0}
+.energyEmblem{margin:auto 0 2px;display:grid;place-items:center}
+.energyEmblemIcon{width:64px;height:64px;padding:12px;border-radius:50%;
+  background:radial-gradient(circle at 50% 42%,rgba(255,220,150,.36),rgba(20,12,36,.6) 74%);
+  border:1.5px solid rgba(232,179,77,.6);
+  filter:drop-shadow(0 0 22px rgba(255,180,90,.9))}
+#energyBox .deckInfo{font-size:11.5px;color:#e2d2f7;font-weight:800;margin:6px 0 2px}
+.relicTray{margin-top:8px}
+.relicChip{padding:4px 8px;gap:7px}
+.relicChip svg{width:22px;height:22px;flex-basis:22px}
+.relicChip b{font-size:11px;letter-spacing:0}
+.brand{background:linear-gradient(180deg,#fff6d8,#ffe2a0 55%,#f0b84a);
+  -webkit-background-clip:text;background-clip:text}
+
+/* Revision 4d: bigger cards, art window is the hero of the card. */
+.card{height:184px;width:126px}
+.heroHand{min-height:198px;padding-bottom:12px}
+.cHead{flex:0 0 32px}
+.card.small{height:152px}
+.card.small .cHead{flex-basis:32px}
+.cFoot{padding:4px 7px 6px}
+.card .suitTag{font-size:11px;padding:1px 10px 1px 6px}
+.card .cText{font-size:11px;line-height:1.25;min-height:28px;margin-top:2px}
+.card.inHand .stats{bottom:62px}
+.card.onBoard .stats{bottom:38px}
+.card.onBoard .cFoot{padding:3px 6px 5px}
+.shieldBadge{top:212px;right:8px}
+.portraitEmblem{gap:7px}
+.portraitEmblem svg{width:26px;height:26px}
+
+/* Revision 4e: final fit + brightness pass. */
+#midBar{min-height:54px;flex-basis:54px}
+#messageLog{font-size:15px;padding:4px 14px;line-height:1.22}
+#messageLog small{font-size:11.5px}
+.shieldBadge{top:176px}
+.relicChip{padding:4px 6px;gap:6px}
+.relicChip svg{width:18px;height:18px;flex-basis:18px}
+.card.inHand.selected{transform:rotate(0deg) translateY(-11px) scale(1.05)}
+.brand{background:none;color:#ffd98a;
+  text-shadow:0 2px 0 #5c2e12,0 0 20px rgba(255,170,70,.75)}
+.screen h1{background:linear-gradient(180deg,#fff6d8 0%,#ffe2a0 42%,#f0b84a 74%,#d98a2b 100%);
+  -webkit-background-clip:text;background-clip:text}
+.screen::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(circle 26px at 8% 9%,rgba(255,179,92,.85),rgba(255,179,92,0) 70%),
+    radial-gradient(circle 20px at 20% 5%,rgba(255,122,107,.8),rgba(255,122,107,0) 70%),
+    radial-gradient(circle 22px at 82% 6%,rgba(255,217,138,.85),rgba(255,217,138,0) 70%),
+    radial-gradient(circle 28px at 93% 11%,rgba(201,167,255,.75),rgba(201,167,255,0) 70%),
+    radial-gradient(circle 18px at 68% 4%,rgba(122,217,194,.7),rgba(122,217,194,0) 70%),
+    radial-gradient(circle 18px at 34% 4%,rgba(255,217,138,.7),rgba(255,217,138,0) 70%)}
+.screen>*{position:relative;z-index:1}
+.rareTag{top:14px;left:14px}
+.draftPick .rareTag{top:22px;left:22px}
+
+/* Revision 4f: zone heights measured, not guessed. */
+#foeZone{flex-basis:232px}
+.portrait .face{width:92px;height:98px}
+#intentBox .intentIcon{width:50px;height:50px}
+#intentBox .intentMain{font-size:19px}
+.counterPill{padding:4px 12px 4px 7px}
+.lane{height:154px}
+.card{height:182px}
+.heroHand{min-height:196px}
+#energyBox{padding:10px 8px}
+.relicChip b{letter-spacing:-.2px}
+.portrait .face{width:88px;height:94px;margin-top:6px}
+.portrait .pName{padding-top:3px}
+.hpBar{height:18px}
+.portrait .pFoot{padding:3px 6px 5px;line-height:1.3}
+.portrait .pFoot .biasIcons svg{width:18px;height:18px}
+#foeZone{min-height:0}
+
+/* Revision 4g: known-fault fix before verdict — tags must not cover
+   card names or creature faces. TARGET NIAT becomes a vertical ribbon
+   in the gap at the intent lane's left edge; LANGKA moves to the
+   bottom centre of the art window, between the stat gems. */
+.lane.intentLane::before{top:50%;bottom:auto;left:-13px;right:auto;
+  transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;
+  padding:10px 3px;letter-spacing:1.5px;z-index:6}
+.rareTag,.draftPick .rareTag{top:auto;bottom:5px;left:50%;
+  transform:translateX(-50%)}
+/* 4g-bis: LANGKA ribbon sits between the stat gems, above them,
+   narrow enough that both stat numbers stay fully visible. */
+.rareTag,.draftPick .rareTag{bottom:9px;z-index:6;font-size:9px;
+  padding:1px 6px;letter-spacing:.8px}
+
+/* ============================================================
+   Visual revision 5 (18 Dec night, fadli: "pake lah yg hd kyk
+   biasanya" + kritik Claude Haiku 5.5 & GPT-6 Luna): HD painted
+   raster art integrated — pasar malam background painting,
+   painted bust portraits, full-bleed card paintings. Gold only
+   as thin trim, panels dark translucent over the painting,
+   badges off faces, empty lane calm translucent.
+   ============================================================ */
+#backdrop{object-fit:cover;object-position:50% 42%;
+  filter:brightness(.86) saturate(1.06)}
+#backdropShade{position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:
+    radial-gradient(ellipse 88% 78% at 50% 46%,transparent 52%,rgba(4,6,14,.55) 100%),
+    linear-gradient(180deg,rgba(5,8,18,.42),transparent 22%,transparent 72%,rgba(5,8,18,.5))}
+#lanternStrings{display:none}
+#topBar{z-index:30}
+#table{z-index:20;
+  background:
+    radial-gradient(ellipse 76% 56% at 50% 42%,rgba(255,196,116,.13),transparent 62%),
+    linear-gradient(180deg,rgba(13,20,34,.80),rgba(10,14,26,.86) 55%,rgba(16,12,24,.88));
+  border:1.5px solid rgba(232,179,77,.5);border-radius:26px;
+  box-shadow:0 30px 60px rgba(0,0,0,.7),inset 0 0 90px rgba(0,0,0,.5);
+  backdrop-filter:blur(2px) saturate(1.05)}
+#table::after{border-color:rgba(232,179,77,.22)}
+.portrait,#intentBox,#energyBox{
+  background:linear-gradient(180deg,rgba(18,24,40,.88),rgba(10,13,24,.92));
+  border:1.5px solid rgba(232,179,77,.5);
+  box-shadow:0 14px 30px rgba(0,0,0,.6),inset 0 -30px 40px rgba(0,0,0,.45)}
+.portrait .faceImg{width:104px;height:104px;margin-top:7px;object-fit:cover;
+  object-position:50% 16%;border-radius:48px 48px 12px 12px;display:block;
+  box-shadow:0 8px 20px rgba(0,0,0,.65),0 0 0 1.5px rgba(232,179,77,.65)}
+.foeCardMini .faceImg{width:132px;height:132px;object-fit:cover;object-position:50% 16%;
+  border-radius:56px 56px 12px 12px;display:block;margin:0 auto;
+  box-shadow:0 10px 24px rgba(0,0,0,.65),0 0 0 1.5px rgba(232,179,77,.65)}
+.card{background:linear-gradient(168deg,#1c2438,#101626 60%,#0b0f1c);
+  border:2px solid var(--suitEdge);
+  box-shadow:0 14px 28px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,240,200,.22)}
+.card .art{margin:0;border:none;border-radius:0;background:#0b0f1c;
+  box-shadow:inset 0 -18px 24px rgba(0,0,0,.45)}
+.card .artImg{width:100%;height:100%;display:block;object-fit:cover;
+  object-position:50% 32%}
+.artWarm{filter:hue-rotate(-24deg) saturate(1.25)}
+.artLeaf{filter:hue-rotate(28deg) saturate(1.15)}
+.artRain{filter:hue-rotate(18deg) saturate(1.1) brightness(1.04)}
+.artStar{filter:hue-rotate(52deg) saturate(1.2)}
+.artChili{filter:hue-rotate(-38deg) saturate(1.45)}
+.artSepia{filter:sepia(.55) saturate(1.1)}
+.cHead{background:linear-gradient(180deg,rgba(8,10,20,.92),rgba(8,10,20,.78));
+  box-shadow:inset 0 -1.5px 0 rgba(232,179,77,.55)}
+.cFoot{background:linear-gradient(180deg,rgba(8,10,20,.55),rgba(8,10,20,.94))}
+.card .statusRow{top:6px;left:6px}
+.statusChip{font-size:10px;padding:2px 8px;background:rgba(10,14,24,.82)}
+.lane{background:linear-gradient(180deg,rgba(10,16,30,.42),rgba(6,9,18,.58));
+  border:1.5px solid rgba(232,179,77,.34);
+  box-shadow:inset 0 4px 18px rgba(0,0,0,.55)}
+.laneEmblemIcon{opacity:.62}
+.lane.intentLane{border-color:rgba(255,150,120,.95)}
+.cardBack{background:
+    linear-gradient(180deg,rgba(10,14,26,.25),rgba(10,14,26,.55)),
+    url("assets/card-garuda-lampion.jpg") center 30%/cover;
+  border:2px solid rgba(232,179,77,.85)}
+#messageLog{background:linear-gradient(180deg,rgba(14,20,36,.92),rgba(9,12,22,.94));
+  border:1.5px solid rgba(232,179,77,.45)}
+#suitWheel{background:rgba(12,17,30,.9);border-color:rgba(232,179,77,.45)}
+.screen{background:
+    linear-gradient(180deg,rgba(6,9,18,.62),rgba(6,9,18,.78) 60%,rgba(6,9,18,.92)),
+    url("assets/bg.jpg") center 42%/cover}
+.screen::before{display:none}
+.foeCardMini,.howCard,.statBox,.relicPick{
+  background:linear-gradient(180deg,rgba(18,24,40,.94),rgba(10,13,24,.96));
+  border:1.5px solid rgba(232,179,77,.55)}
+
+/* Revision 5b: foe HP bar must never squash; status chips fully inside art. */
+.hpBar{flex:0 0 20px}
+#foePortrait .faceImg{width:96px;height:92px;flex:0 0 92px}
+#heroPortrait .faceImg{flex:0 0 104px}
+.card .statusRow{left:8px;top:8px;max-width:calc(100% - 16px)}
+.statusChip{white-space:nowrap}
+.card.small .art,.draftPick .card .art{border-radius:0}
+
+/* Revision 5c: let the painting breathe through the table. */
+#backdrop{filter:brightness(.98) saturate(1.08)}
+#table{background:
+    radial-gradient(ellipse 76% 56% at 50% 42%,rgba(255,196,116,.10),transparent 62%),
+    linear-gradient(180deg,rgba(13,20,34,.66),rgba(10,14,26,.74) 55%,rgba(16,12,24,.80))}
+
+/* ============================================================
+   Visual revision 6 (18 Dec 21:47, fadli: "hud ui dan angka
+   nya jelek"): premium HUD pass. Display tabular numerals,
+   shaped stat gems, engraved coins, segmented HP bars,
+   lacquer end-turn button, quiet dark panels, clean badges.
+   ============================================================ */
+:root{--num:"Segoe UI","Trebuchet MS",Verdana,sans-serif;
+  --gold:#e8b34d;--goldHi:#ffe9b8;--ink:#0b0f1c}
+.cost,.stat,.hpText,.energyNum,.pip,.coin,.handCount,.deckInfo,
+#weatherBanner,.statBox .v,.dmgNum,.shieldBadge,.statusChip{
+  font-family:var(--num);font-variant-numeric:tabular-nums lining-nums}
+
+/* top bar: round banner with big numeral */
+.brand{font-size:24px}
+#weatherBanner .wName{display:inline-flex;align-items:center;gap:12px;
+  padding:5px 20px 6px;border-radius:14px;
+  background:linear-gradient(180deg,rgba(24,32,54,.94),rgba(10,14,26,.94));
+  border:1.5px solid rgba(232,179,77,.65);
+  box-shadow:0 8px 20px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,240,200,.3)}
+.wRound{font-size:12px;font-weight:900;letter-spacing:2.4px;color:#cdb8e8}
+.wRound b{font-size:21px;letter-spacing:0;color:var(--goldHi);
+  text-shadow:0 0 14px rgba(255,190,90,.8);margin-left:3px;vertical-align:-2px}
+.wSep{width:1.5px;height:20px;background:linear-gradient(180deg,transparent,var(--gold),transparent)}
+.wWeather{font-family:Georgia,serif;font-size:17px;font-weight:900;letter-spacing:1.6px;color:#fff3d8}
+.wEffect{font-size:13px;font-weight:800;color:#ffd98a;letter-spacing:.4px}
+.pip{width:32px;height:32px;font-size:16px;font-weight:900;color:#e8dcf7;
+  border:2px solid rgba(232,179,77,.55);
+  background:radial-gradient(circle at 38% 28%,#33415f,#101626 74%);
+  box-shadow:0 5px 12px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,240,200,.35)}
+.pip.done{background:radial-gradient(circle at 38% 28%,#ffe9b8,#c98d1d 72%);color:#3a1d05;border-color:var(--goldHi)}
+.pip.now{border-color:#fff;color:#fff;box-shadow:0 0 0 2px rgba(255,217,138,.5),0 0 20px rgba(255,190,90,1)}
+#muteBtn{border-radius:12px;border-color:rgba(232,179,77,.6);background:rgba(14,20,36,.92);
+  font-family:var(--num);padding:7px 15px}
+
+/* portraits + HP */
+.portrait .pName{font-size:15px;letter-spacing:.4px}
+.portrait .pTitle{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:#b9a8d9}
+.hpBar{height:26px;flex:0 0 26px;border-radius:13px;margin:5px 8px 2px;
+  border:1.5px solid rgba(232,179,77,.7);background:rgba(4,6,12,.85);
+  box-shadow:inset 0 3px 8px rgba(0,0,0,.9),0 3px 9px rgba(0,0,0,.55)}
+.hpFill{background:
+  repeating-linear-gradient(90deg,transparent 0 15px,rgba(0,0,0,.38) 15px 17px),
+  linear-gradient(180deg,#ffd98a 0%,#f08a4a 34%,#d64545 62%,#8f1f1f 100%);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.55)}
+.hpText{display:flex;align-items:center;justify-content:center;gap:5px;
+  font-size:15px;font-weight:900;color:#fff;letter-spacing:.6px;
+  text-shadow:0 1px 0 #000,0 2px 6px rgba(0,0,0,.9)}
+.hpText b{font-size:17px}
+.hpText .hpMax{font-size:12px;color:#ffe9b8;font-weight:800}
+.hpHeart{width:13px;height:13px;flex:0 0 13px;background:#ffdf6b;
+  clip-path:path("M6.5 12.5C2 9 0 6.6 0 4.2 0 1.8 1.7 0 3.6 0c1.2 0 2.3.7 2.9 1.7C7.1.7 8.2 0 9.4 0 11.3 0 13 1.8 13 4.2c0 2.4-2 4.8-6.5 8.3Z");
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
+.shieldBadge{font-size:12px;letter-spacing:1px;padding:3px 11px;border-radius:8px;
+  background:linear-gradient(180deg,#2b5f7a,#173a4a);border:1.5px solid #9fd8f2;
+  box-shadow:0 6px 14px rgba(0,0,0,.6),0 0 16px rgba(90,200,255,.55)}
+.portrait .pFoot{font-size:11px;color:#d9c6f2}
+.traitText{font-size:11px}
+
+/* cards: cost coin + stat gems */
+.card .cost{flex:0 0 30px;width:30px;height:30px;font-size:17px;font-weight:900;color:#3a1d05;
+  position:relative;border:2px solid #7a4a10;
+  background:radial-gradient(circle at 36% 28%,#fff8dc,#f6cf6b 46%,#d99a2b 78%,#9c650f);
+  box-shadow:0 4px 10px rgba(0,0,0,.65),0 0 14px rgba(255,200,90,.5),
+    inset 0 0 0 2px rgba(255,248,220,.65),inset 0 -4px 6px rgba(120,70,10,.65)}
+.card.small .cost{flex-basis:28px;width:28px;height:28px;font-size:16px}
+.card .cName{font-size:14.5px}
+.stat{width:42px;height:44px;font-size:21px;font-weight:900;color:#fff;
+  display:grid;place-items:center;padding-bottom:3px;
+  text-shadow:0 1px 0 rgba(0,0,0,.85),0 2px 7px rgba(0,0,0,.9);
+  filter:drop-shadow(0 4px 7px rgba(0,0,0,.75)) drop-shadow(0 0 1.5px rgba(255,233,184,.9))}
+.card.onBoard .stat{width:40px;height:42px;font-size:20px}
+.stat.atk{clip-path:polygon(50% 0,92% 22%,100% 62%,50% 100%,0 62%,8% 22%);
+  background:
+    radial-gradient(circle at 50% 30%,rgba(255,244,200,.95),transparent 46%),
+    linear-gradient(180deg,#ffb35c,#e07c2b 52%,#7c2e08)}
+.stat.hp{clip-path:polygon(50% 0,100% 14%,100% 52%,50% 100%,0 52%,0 14%);
+  background:
+    radial-gradient(circle at 50% 28%,rgba(255,230,230,.95),transparent 46%),
+    linear-gradient(180deg,#ff8a7a,#d64545 52%,#6d1414)}
+.stat.wounded{background:
+  radial-gradient(circle at 50% 28%,rgba(240,220,255,.8),transparent 46%),
+  linear-gradient(180deg,#a87aa8,#6d3a5c 55%,#2a1224)}
+.stat.buffed{filter:drop-shadow(0 0 3px #ffe9b8) drop-shadow(0 0 14px rgba(255,210,110,1))}
+.card.inHand .stats{bottom:58px;left:8px;right:8px}
+.card.onBoard .stats{bottom:34px;left:8px;right:8px}
+.draftPick .stat{width:44px;height:46px;font-size:22px}
+.draftPick .card .stats{bottom:66px}
+
+/* badges + suit tag: quiet lacquer, no generic pills */
+.statusChip{font-size:10.5px;font-weight:900;letter-spacing:1.1px;border-radius:7px;
+  padding:3px 9px;color:#fff;background:rgba(8,11,20,.88);
+  border:1px solid rgba(255,255,255,.4);border-left:4px solid #888;
+  box-shadow:0 4px 10px rgba(0,0,0,.6)}
+.statusChip.poison{border-left-color:#8fce5a;color:#d8ffb8}
+.statusChip.stun{border-left-color:#b78ae0;color:#e8dcff}
+.statusChip.shield{border-left-color:#6fc3e8;color:#d8f2ff}
+.rareTag,.draftPick .rareTag{font-size:9.5px;letter-spacing:1.6px;color:#2e1c04;
+  padding:2px 10px;border-radius:4px;border:1px solid #ffe9b8;
+  background:linear-gradient(180deg,#ffe9a8,#d99a2b);
+  box-shadow:0 4px 10px rgba(0,0,0,.65),0 0 14px rgba(255,205,70,.75)}
+.card .spellKind{font-size:11px;letter-spacing:2.6px;border-radius:7px;padding:5px 16px;
+  background:linear-gradient(180deg,rgba(58,38,96,.95),rgba(28,18,54,.95));
+  border:1.5px solid rgba(201,167,255,.8);color:#e8dcff;
+  box-shadow:0 5px 12px rgba(0,0,0,.6),0 0 16px rgba(160,120,255,.5)}
+.card .suitTag{font-size:11px;letter-spacing:1.8px;border-radius:8px;padding:2px 12px 3px 7px;
+  background:rgba(8,11,20,.88)}
+.card .suitIcon{width:17px;height:17px;flex-basis:17px}
+.card .cText{font-size:11px;color:#e8dcf7}
+
+/* mid bar */
+#suitWheel{border-radius:14px;padding:6px 16px;background:rgba(12,17,30,.92)}
+#suitWheel .swIcon{width:28px;height:28px}
+#suitWheel .beats{font-size:17px;color:var(--gold)}
+#messageLog{border-radius:14px;font-size:15.5px}
+#messageLog small{font-size:12px;color:#cdb8e8}
+#endTurnBtn{border-radius:14px;padding:10px 28px 9px;color:var(--goldHi);
+  font-family:Georgia,serif;font-size:18px;letter-spacing:1.6px;
+  border:2px solid rgba(232,179,77,.9);
+  background:
+    repeating-linear-gradient(90deg,rgba(255,220,160,.05) 0 3px,transparent 3px 26px),
+    linear-gradient(180deg,#5c2e16,#3a1c0c 58%,#241105);
+  box-shadow:0 12px 26px rgba(0,0,0,.7),0 0 26px rgba(255,160,70,.4),
+    inset 0 1px 0 rgba(255,233,184,.55),inset 0 -3px 0 rgba(0,0,0,.6);
+  text-shadow:0 2px 6px rgba(0,0,0,.9)}
+#endTurnBtn span{font-family:var(--num);font-size:10px;letter-spacing:3px;color:#e8b34d;margin-top:2px}
+#endTurnBtn:hover:not(:disabled){filter:brightness(1.18)}
+#endTurnBtn:active:not(:disabled){transform:translateY(2px);
+  box-shadow:0 6px 16px rgba(0,0,0,.7),inset 0 2px 8px rgba(0,0,0,.7)}
+
+/* intent + energy panels */
+#intentBox .boxTitle,#energyBox .boxTitle{font-size:11px;letter-spacing:2.8px}
+#intentBox .intentMain{font-size:22px;letter-spacing:2px;color:#fff3d8}
+#intentBox .intentLane{font-size:15px;color:var(--goldHi);letter-spacing:.6px}
+#intentBox .intentSub{font-size:11.5px;color:#b9a8d9}
+.counterPill{font-size:13px;border-radius:9px;padding:5px 13px 5px 8px;color:var(--goldHi);
+  background:rgba(8,11,20,.9);border:1.5px solid rgba(232,179,77,.85);
+  box-shadow:0 6px 14px rgba(0,0,0,.6),0 0 18px rgba(255,170,70,.45)}
+.energyNum{display:flex;align-items:baseline;justify-content:center;gap:5px;margin-top:1px}
+.energyNum b{font-size:40px;font-weight:900;color:#fff3d8;line-height:1;
+  text-shadow:0 2px 0 rgba(0,0,0,.8),0 0 22px rgba(255,190,90,.75)}
+.energyNum span{font-size:16px;font-weight:800;color:#cdb8e8}
+.coinRow{gap:4px;margin-top:7px;min-height:24px}
+.coin{width:24px;height:24px;position:relative;border-radius:50%;
+  border:2px solid #7a4a10;
+  background:radial-gradient(circle at 36% 28%,#fff8dc,#f6cf6b 48%,#d99a2b 80%,#9c650f);
+  box-shadow:0 3px 8px rgba(0,0,0,.65),inset 0 0 0 2px rgba(255,248,220,.6),
+    inset 0 -3px 5px rgba(120,70,10,.65)}
+.coin::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;
+  transform:translate(-50%,-50%) rotate(45deg);
+  background:linear-gradient(135deg,#fff3cf,#b57a16);
+  border:1px solid rgba(90,52,8,.85)}
+.coin.spent{filter:grayscale(.9) brightness(.5);box-shadow:inset 0 2px 6px rgba(0,0,0,.8)}
+.auraTag{font-size:10.5px;letter-spacing:1.2px;border-radius:7px;padding:3px 11px;
+  border:1px solid rgba(255,233,184,.65)}
+#energyBox .deckInfo{font-size:11.5px}
+.relicChip{border-radius:10px}
+.relicChip b{font-size:11.5px}
+.handCount{font-size:13px;border-radius:10px}
+.handCount b{color:var(--goldHi)}
+
+/* overlay numerals */
+.bigBtn{font-family:Georgia,serif;letter-spacing:2px;color:var(--goldHi);
+  border:2px solid rgba(232,179,77,.95);border-radius:16px;
+  background:repeating-linear-gradient(90deg,rgba(255,220,160,.05) 0 3px,transparent 3px 30px),
+    linear-gradient(180deg,#5c2e16,#3a1c0c 58%,#241105);
+  text-shadow:0 2px 6px rgba(0,0,0,.9)}
+.statBox .v{font-size:40px;font-weight:900;color:#fff3d8;
+  text-shadow:0 2px 0 rgba(0,0,0,.8),0 0 20px rgba(255,190,90,.6)}
+.statBox .k{font-size:11px;letter-spacing:2.4px}
+.dmgNum{font-size:34px;-webkit-text-stroke:1.5px rgba(60,10,5,.9)}
+.relicSummaryChip{border-radius:10px}
+.keysHint{font-size:12.5px}
+/* 6b: aura tag quiet dark, one line */
+.auraTag{background:rgba(8,11,20,.9)!important;color:#ffe9b8;white-space:nowrap;
+  box-shadow:0 5px 12px rgba(0,0,0,.55)}
+#messageLog small{white-space:nowrap}
+
+/* ============================================================
+   Visual revision 7 (18 Dec 22:03, fadli crop stat 3/3:
+   "semua angka yg kyk gini gnti cari prefrensi jelek soalnya").
+   References studied: Hearthstone (sword/drop icon behind a
+   huge outlined numeral overlapping the card corner), Legends
+   of Runeterra (faceted bevelled stat gems in a gold frame,
+   glossy blue cost orb with metal rim), Marvel Snap (bold
+   numeral in a coloured badge at the corner). Pattern taken,
+   assets not copied: original pasar-malam medallion orbs —
+   engraved gold rim, glossy dome highlight, inner shadow,
+   mini icon behind an outlined display numeral. No flat
+   hexagon anywhere.
+   ============================================================ */
+.stat,.card .cost,.pip,.coin{position:relative;isolation:isolate;
+  clip-path:none;border-radius:50%}
+.orbIcon{position:absolute;left:50%;top:50%;width:74%;height:74%;
+  transform:translate(-50%,-50%);z-index:1;pointer-events:none}
+.orbNum{position:relative;z-index:2;font-weight:900;line-height:1;
+  color:#fff;-webkit-text-stroke:1.6px rgba(24,8,2,.92);
+  paint-order:stroke fill;
+  text-shadow:0 2px 0 rgba(24,8,2,.9),0 3px 8px rgba(0,0,0,.85),
+    0 0 12px rgba(255,230,180,.35)}
+/* ATK: amber lantern orb, sun-ray engraved rim, sword behind */
+.stat{width:46px;height:46px;font-size:23px;padding:0;
+  display:grid;place-items:center;
+  filter:drop-shadow(0 5px 8px rgba(0,0,0,.8))}
+.card.onBoard .stat{width:44px;height:44px;font-size:22px}
+.draftPick .stat{width:50px;height:50px;font-size:25px}
+.stat::before{content:"";position:absolute;inset:0;border-radius:50%;z-index:0;
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.75),
+    inset 0 -7px 10px rgba(40,10,0,.62),
+    inset 0 0 0 2px rgba(255,240,200,.5)}
+.stat::after{content:"";position:absolute;left:16%;top:7%;width:52%;height:34%;
+  border-radius:50%;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.85),rgba(255,255,255,0) 70%);
+  transform:rotate(-18deg)}
+.stat.atk{color:rgba(90,32,4,.55);
+  background:
+    repeating-conic-gradient(from 0deg,#f6cf6b 0deg 7deg,#9c650f 7deg 14deg)}
+.stat.atk::before{inset:3.5px;background:
+    radial-gradient(circle at 36% 26%,#fff3cf 0%,#ffc98a 30%,#f08a2e 58%,#a8430d 86%,#6d2705 100%)}
+/* HP: ruby drop orb, smooth gold rim, heart behind */
+.stat.hp{color:rgba(70,6,10,.5);
+  background:conic-gradient(from 210deg,#ffe9b8,#b57a16 22%,#f6cf6b 45%,#8a5a0c 68%,#ffe9b8 92%)}
+.stat.hp::before{inset:3.5px;background:
+    radial-gradient(circle at 36% 24%,#ffe3e0 0%,#ff9a8a 28%,#e83a3a 58%,#9c1414 86%,#5c0808 100%)}
+.stat.wounded{color:rgba(40,14,44,.55);
+  background:conic-gradient(from 210deg,#d8c8e8,#6d4a7a 30%,#b79ac9 55%,#4a2c54 80%,#d8c8e8)}
+.stat.wounded::before{background:
+    radial-gradient(circle at 36% 24%,#f0e2ff 0%,#c9a0c9 30%,#7a4468 60%,#3c1c34 100%)}
+.stat.buffed{filter:drop-shadow(0 0 4px #ffe9b8) drop-shadow(0 0 16px rgba(255,210,110,1))}
+/* cost: teal-gold coin orb (Runeterra cost-orb pattern, own colours) */
+.card .cost{flex:0 0 32px;width:32px;height:32px;font-size:18px;
+  display:grid;place-items:center;color:rgba(8,60,66,.45);
+  border:none;
+  background:conic-gradient(from 210deg,#ffe9b8,#b57a16 22%,#f6cf6b 45%,#8a5a0c 68%,#ffe9b8 92%);
+  box-shadow:0 4px 10px rgba(0,0,0,.7),0 0 14px rgba(255,200,90,.45)}
+.card .cost::before{content:"";position:absolute;inset:3px;border-radius:50%;z-index:0;
+  background:radial-gradient(circle at 36% 24%,#d8fff4 0%,#5fd8c9 30%,#1d8a96 62%,#0d4a5c 100%);
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.8),inset 0 -5px 8px rgba(0,20,30,.65),
+    inset 0 0 0 1.5px rgba(255,240,200,.45)}
+.card .cost::after{content:"";position:absolute;left:16%;top:7%;width:52%;height:34%;
+  border-radius:50%;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.9),rgba(255,255,255,0) 70%);
+  transform:rotate(-18deg)}
+.card.small .cost{flex-basis:30px;width:30px;height:30px;font-size:17px}
+.draftPick .card .cost{flex-basis:36px;width:36px;height:36px;font-size:20px}
+.card .cost .orbNum{-webkit-text-stroke:1.3px rgba(4,30,36,.95)}
+/* hero/foe HP: ruby orb numeral inside the bar */
+.hpBar{height:28px;flex-basis:28px;border-radius:14px;
+  border:2px solid transparent;
+  background:
+    linear-gradient(rgba(4,6,12,.88),rgba(4,6,12,.88)) padding-box,
+    conic-gradient(from 210deg,#ffe9b8,#b57a16 25%,#f6cf6b 50%,#8a5a0c 75%,#ffe9b8) border-box}
+.hpText b{font-size:19px;color:#fff;
+  -webkit-text-stroke:1.2px rgba(40,4,6,.9);paint-order:stroke fill}
+.hpHeart{width:16px;height:16px;flex-basis:16px;
+  background:radial-gradient(circle at 38% 28%,#ffe3e0,#ff7a6b 45%,#c41f1f 100%);
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.85)) drop-shadow(0 0 6px rgba(255,90,80,.7))}
+/* energy numeral + coin pips as engraved orbs */
+.energyNum b{font-size:44px;
+  background:radial-gradient(circle at 38% 26%,#fff8dc,#f6cf6b 55%,#c98d1d 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 0 rgba(24,8,2,.9)) drop-shadow(0 0 18px rgba(255,190,90,.55))}
+.coin{width:26px;height:26px;border:none;color:rgba(90,52,8,.6);
+  background:repeating-conic-gradient(from 0deg,#f6cf6b 0deg 10deg,#9c650f 10deg 20deg);
+  box-shadow:0 3px 8px rgba(0,0,0,.65)}
+.coin::before{content:"";position:absolute;inset:2.5px;border-radius:50%;z-index:0;
+  background:radial-gradient(circle at 36% 24%,#fff8dc 0%,#f6cf6b 42%,#d99a2b 78%,#9c650f 100%);
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.8),inset 0 -4px 6px rgba(120,70,10,.65)}
+.coin::after{width:10px;height:10px;z-index:1;
+  background:linear-gradient(135deg,#fff3cf,#b57a16);
+  box-shadow:0 1px 3px rgba(60,32,4,.8)}
+.coin.spent{filter:grayscale(.9) brightness(.45)}
+/* round numeral + stage pips as medallions */
+.wRound b{font-size:24px;
+  background:radial-gradient(circle at 38% 26%,#fff8dc,#f6cf6b 55%,#c98d1d 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 0 rgba(24,8,2,.9)) drop-shadow(0 0 14px rgba(255,190,90,.7))}
+.pip{width:34px;height:34px;font-size:17px;border:none;color:#e8dcf7;
+  background:conic-gradient(from 210deg,rgba(255,233,184,.9),#7a5a20 25%,rgba(246,207,107,.9) 50%,#5c4212 75%,rgba(255,233,184,.9));
+  box-shadow:0 5px 12px rgba(0,0,0,.65)}
+.pip::before{content:"";position:absolute;inset:3px;border-radius:50%;z-index:0;
+  background:radial-gradient(circle at 36% 24%,#5a6c96 0%,#2a3757 48%,#101626 100%);
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.5),inset 0 -5px 8px rgba(0,0,0,.7)}
+.pip>*{position:relative;z-index:1}
+.pip.done{color:#3a1d05}
+.pip.done::before{background:radial-gradient(circle at 36% 24%,#fff8dc 0%,#f6cf6b 48%,#b57a16 100%)}
+.pip.now{color:#fff;box-shadow:0 0 0 2px rgba(255,217,138,.55),0 0 22px rgba(255,190,90,1)}
+.pip.now::before{background:radial-gradient(circle at 36% 24%,#ffe9b8 0%,#f08a2e 52%,#8f3c10 100%)}
+/* title/win/loss stat numerals: same orb language */
+.statBox .v{font-size:46px;
+  background:radial-gradient(circle at 38% 26%,#fff8dc,#f6cf6b 55%,#c98d1d 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 0 rgba(24,8,2,.9)) drop-shadow(0 0 20px rgba(255,190,90,.55))}
+.dmgNum{-webkit-text-stroke:2px rgba(40,4,6,.95);paint-order:stroke fill}
+/* 7b zoom-check fixes: stage pip numerals above dome, energy numeral unclipped */
+.pip{isolation:isolate;font-weight:900;
+  text-shadow:0 1px 0 rgba(0,0,0,.9),0 2px 6px rgba(0,0,0,.85)}
+.pip::before{z-index:-1}
+.pip.done{text-shadow:0 1px 0 rgba(255,248,220,.8)}
+.energyNum b{line-height:1.12;padding-bottom:2px}
+/* 7c: gold numerals stay bright to the baseline */
+.energyNum b,.wRound b,.statBox .v{
+  background:linear-gradient(180deg,#fff8dc 0%,#ffe2a0 42%,#f0b84a 78%,#e8a83c 100%);
+  -webkit-background-clip:text;background-clip:text}
+
+/* ============================================================
+   Visual revision 8 (18 Dec 22:11, fadli: "masih jelek, di
+   bilang jelek"): COMPOSITION overhaul. References seen:
+   Hearthstone (hero plates top/bottom centre, board is one
+   open field, end-turn right, hand fan bottom), Runeterra
+   (cards are the stars, resources at edges, open battlefield),
+   Marvel Snap (no boxes at all, three lanes on environment),
+   Slay the Spire (huge hand bottom, energy left, end turn
+   right, rest quiet). Claude Haiku critique: no focal point,
+   box-in-box layers, gold everywhere. So: table box deleted,
+   painting is the environment, cards much bigger, side rails
+   become slim edge HUD with no panel borders, one bright CTA.
+   ============================================================ */
+#backdrop{filter:brightness(1.02) saturate(1.1)}
+#backdropShade{background:
+  radial-gradient(ellipse 92% 84% at 50% 46%,transparent 55%,rgba(4,6,14,.5) 100%),
+  linear-gradient(180deg,rgba(5,8,18,.55),transparent 18%,transparent 78%,rgba(5,8,18,.55))}
+#table{left:0;right:0;top:0;bottom:0;display:block;background:none;border:none;
+  border-radius:0;box-shadow:none;backdrop-filter:none}
+#table::after{display:none}
+#topBar{height:46px;padding:4px 18px;gap:14px;
+  background:linear-gradient(180deg,rgba(5,8,18,.88),transparent)}
+.brand{font-size:19px;letter-spacing:3px}
+#weatherBanner .wName{padding:3px 16px 4px;border-radius:999px;
+  background:rgba(10,14,26,.72);border:1px solid rgba(232,179,77,.4);box-shadow:none}
+.wRound b{font-size:18px}.wWeather{font-size:15px}.wEffect{font-size:12px}
+.pip{width:26px;height:26px;font-size:13px}
+#muteBtn{padding:5px 11px;font-size:11px;background:rgba(10,14,26,.7)}
+
+/* zones become absolute stage areas, no rails */
+.zone{padding:0;gap:0}
+#foeZone{position:absolute;left:0;right:0;top:46px;height:252px;flex:none}
+#heroZone{position:absolute;left:0;right:0;bottom:0;height:424px;flex:none}
+.zoneMain{position:absolute;left:50%;transform:translateX(-50%);width:860px;
+  display:flex;flex-direction:column;align-items:center;gap:0}
+#foeZone .zoneMain{top:0}
+#heroZone .zoneMain{top:0;justify-content:flex-start}
+#foeHand{height:56px;min-height:56px;align-items:flex-start;padding-top:2px}
+.cardBack{width:40px;height:54px;border-radius:14px 14px 7px 7px}
+.foeHand .cardBack{margin-left:-18px}
+.handCount{margin-left:14px;font-size:12px;padding:3px 11px;background:rgba(10,14,26,.72)}
+.lanes{gap:34px}
+.lane{width:196px;height:192px;border:none;border-radius:24px;background:
+  radial-gradient(ellipse 88% 30% at 50% 88%,rgba(0,0,0,.5),transparent 70%),
+  radial-gradient(ellipse 80% 62% at 50% 55%,rgba(255,196,116,.10),transparent 72%);
+  box-shadow:none}
+.lane.targetable{box-shadow:inset 0 0 0 2px rgba(255,233,184,.75),
+  inset 0 0 42px rgba(255,180,80,.4);animation:none}
+.lane.intentLane{box-shadow:inset 0 0 0 2px rgba(255,140,110,.8),
+  inset 0 0 42px rgba(255,90,70,.35)}
+.lane.intentLane::before{top:8px;left:auto;right:8px;transform:none;
+  writing-mode:horizontal-tb;padding:2px 9px;font-size:9.5px;letter-spacing:1.2px;
+  background:rgba(90,22,14,.85);border-radius:999px}
+.laneEmblem{gap:4px;justify-content:flex-end;padding-bottom:16px}
+.laneEmblemIcon{width:34px;height:34px;padding:7px;opacity:.5;border:none;background:none;
+  filter:drop-shadow(0 0 12px rgba(255,180,90,.7))}
+.laneEmblem span{font-size:10px;letter-spacing:2.6px;color:rgba(255,233,184,.55)}
+
+/* cards are the stars */
+.card{width:150px;height:210px;border-radius:16px}
+.card.small{width:168px;height:188px}
+.card.small .cHead{flex-basis:36px}
+.cHead{flex-basis:36px;padding:4px 8px 4px 6px}
+.card .cName{font-size:15px}
+.card.small .cName{font-size:15px}
+.card .cText{font-size:11.5px;min-height:26px}
+.card.onBoard .cFoot{padding:3px 6px 6px}
+.card.onBoard .stats{bottom:40px;left:12px;right:12px}
+.card.inHand .stats{bottom:70px;left:12px;right:12px}
+.heroHand{position:absolute;left:50%;transform:translateX(-50%);bottom:-16px;
+  min-height:0;height:226px;align-items:flex-end;padding:0}
+.card.inHand:hover{transform:rotate(0deg) translateY(-26px) scale(1.08)}
+.card.inHand.selected{transform:rotate(0deg) translateY(-22px) scale(1.05);
+  box-shadow:0 32px 52px rgba(0,0,0,.8),0 0 0 3px #cfe8ff,0 0 42px rgba(160,210,255,.85)}
+
+/* slim edge HUD: no panel boxes */
+.portrait,#intentBox,#energyBox{background:none;border:none;box-shadow:none;
+  border-radius:0;width:196px;flex:none;padding:0}
+#foePortrait{position:absolute;left:20px;top:8px;align-items:flex-start}
+#heroPortrait{position:absolute;left:20px;bottom:20px;align-items:flex-start}
+.portrait .faceImg,#foePortrait .faceImg,#heroPortrait .faceImg{
+  width:84px;height:84px;flex:0 0 84px;margin:0;border-radius:50%;
+  object-position:50% 14%;box-shadow:0 10px 24px rgba(0,0,0,.7),
+  0 0 0 2px rgba(232,179,77,.75),0 0 26px rgba(255,180,90,.35)}
+.portrait .pName{font-size:17px;text-align:left;padding:7px 0 0;
+  text-shadow:0 2px 8px rgba(0,0,0,.95)}
+.portrait .pTitle{display:none}
+.hpBar{width:168px;height:24px;flex:0 0 24px;margin:5px 0 0;border-radius:12px}
+.portrait .pFoot{text-align:left;padding:6px 0 0;font-size:11px;line-height:1.45;
+  color:rgba(232,220,247,.92);text-shadow:0 1px 6px rgba(0,0,0,.95)}
+.traitText{display:none}
+.portrait .pFoot .biasIcons{justify-content:flex-start;margin-top:2px}
+.portraitEmblem{display:none}
+.shieldBadge{top:58px;left:62px;right:auto}
+#intentBox{position:absolute;right:20px;top:10px;width:214px;align-items:flex-end;
+  text-align:right;justify-content:flex-start}
+#intentBox .boxTitle{display:none}
+#intentBox .intentIcon{width:44px;height:44px;padding:7px;margin:0}
+#intentBox .intentMain{font-size:22px;text-shadow:0 2px 10px rgba(0,0,0,.95)}
+#intentBox .intentLane{font-size:15px;text-shadow:0 2px 8px rgba(0,0,0,.95)}
+#intentBox .intentSub{display:none}
+.counterPill{margin-top:6px;font-size:12.5px}
+#energyBox{position:absolute;right:20px;bottom:20px;width:214px;align-items:flex-end;
+  text-align:right}
+#energyBox .boxTitle{display:none}
+#energyBox .energyNum{font-size:38px;line-height:1;text-shadow:0 2px 12px rgba(0,0,0,.95)}
+.coinRow{justify-content:flex-end;margin-top:5px}
+.auraTag{margin-top:6px}
+.energyEmblem{display:none}
+#energyBox .deckInfo{font-size:11px;margin:6px 0 0;text-shadow:0 1px 6px rgba(0,0,0,.95)}
+.relicTray{border-top:none;margin-top:7px;padding-top:0;width:auto}
+.relicTitle{display:none!important}
+.relicChip{height:32px;margin-top:5px;background:rgba(30,19,56,.78)}
+.relicEmpty{font-size:11px;padding:0;text-shadow:0 1px 6px rgba(0,0,0,.95)}
+
+/* mid layer: thin message line, suit wheel top-left, one bright CTA */
+#midBar{position:absolute;inset:0;min-height:0;padding:0;pointer-events:none;z-index:25}
+#suitWheel{position:absolute;left:20px;top:238px;padding:4px 12px;font-size:11.5px;
+  background:rgba(10,14,26,.66);border:1px solid rgba(232,179,77,.35);box-shadow:none}
+#suitWheel .swIcon{width:22px;height:22px}
+#messageLog{position:absolute;left:50%;top:296px;transform:translateX(-50%);
+  width:640px;padding:4px 18px;font-size:15px;line-height:1.25;border-radius:999px;
+  background:rgba(8,11,22,.78);border:1px solid rgba(232,179,77,.35);box-shadow:none;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#messageLog small{display:inline;font-size:12px;margin-left:8px}
+#endTurnBtn{position:absolute;right:20px;bottom:196px;pointer-events:auto;
+  padding:13px 30px;font-size:18px;border-radius:16px}
+#endTurnBtn span{font-size:10px}
+/* Revision 8b: measured geometry — hand tray below hero lanes,
+   message in the lane gap, CTA clear of the hand. */
+#foeHand{height:44px;min-height:44px}
+.lane{height:176px}
+.card.small{width:164px;height:172px}
+#heroZone{height:400px}
+#heroZone .zoneMain{height:100%}
+#messageLog{top:270px;width:700px;font-size:14.5px}
+#messageLog small{display:none}
+#suitWheel{top:254px}
+#intentBox{top:54px}
+.lane.intentLane::before{top:-24px;right:2px}
+#endTurnBtn{bottom:292px}
+/* Revision 8c: hand fully in frame, intent cluster together. */
+.card{height:202px}
+.heroHand{height:218px;bottom:4px}
+.card.inHand .stats{bottom:66px}
+.handCount{display:none}
+#intentBox{align-items:center;text-align:center;width:190px;right:24px}
+#energyBox{padding-right:6px}
+#suitWheel{top:258px}
+.heroHand{bottom:14px}
+
+/* ============================================================
+   Visual revision 9 (18 Dec 22:22, fadli: "angka nya ituloh
+   wok" — orb medallions still ugly, like buttons/stickers).
+   Orb approach deleted. Hearthstone pattern: numeral is the
+   star, huge display type with thick dark outline over a
+   large filled icon. No rim, no dome, no conic, no hexagon.
+   ============================================================ */
+:root{--num:"Arial Black","Noto Sans","Segoe UI","Trebuchet MS",sans-serif}
+.bigIcon{position:absolute;left:50%;top:50%;width:100%;height:100%;
+  transform:translate(-50%,-50%);z-index:0;pointer-events:none;
+  filter:drop-shadow(0 4px 6px rgba(0,0,0,.85))}
+.bigNum{position:relative;z-index:1;font-family:var(--num);font-weight:900;
+  line-height:1;letter-spacing:-2px;color:#fff;
+  -webkit-text-stroke:3px #160a02;paint-order:stroke fill;
+  text-shadow:0 3px 0 rgba(22,10,2,.95),0 5px 10px rgba(0,0,0,.9)}
+
+/* card stats: 62px icon, 42px numeral, overlapping art corners */
+.stat,.card.onBoard .stat,.draftPick .stat{
+  width:62px;height:62px;font-size:42px;padding:0;border:none;border-radius:0;
+  background:none;clip-path:none;filter:none;isolation:isolate;
+  display:grid;place-items:center}
+.stat::before,.stat::after,.card .cost::before,.card .cost::after,
+.coin::before,.pip::before{content:none;display:none}
+.card.onBoard .stat{width:60px;height:60px;font-size:40px}
+.draftPick .stat{width:72px;height:72px;font-size:48px}
+.stat.atk,.stat.hp,.stat.wounded{background:none;color:inherit}
+.stat.wounded .bigIcon{filter:grayscale(.55) brightness(.72)
+  drop-shadow(0 4px 6px rgba(0,0,0,.85))}
+.stat.wounded .bigNum{color:#e8dcff}
+.stat.buffed{filter:drop-shadow(0 0 10px rgba(255,210,110,1))}
+.stat.buffed .bigNum{color:#ffe9a8}
+.card .stats{pointer-events:none;z-index:6}
+.card.inHand .stats{bottom:50px;left:3px;right:3px}
+.card.onBoard .stats{bottom:22px;left:3px;right:3px}
+.draftPick .card .stats{bottom:52px;left:6px;right:6px}
+.rareTag{bottom:16px;z-index:7}
+.draftPick .rareTag{bottom:20px}
+
+/* cost: big numeral over a simple lantern, top corner */
+.card .cost,.card.small .cost,.draftPick .card .cost{
+  flex:0 0 44px;width:44px;height:44px;font-size:29px;border:none;border-radius:0;
+  background:none;box-shadow:none;isolation:isolate;display:grid;place-items:center;
+  margin:-4px 0 -4px -4px}
+.card.small .cost{flex-basis:42px;width:42px;height:42px;font-size:28px}
+.draftPick .card .cost{flex-basis:50px;width:50px;height:50px;font-size:33px}
+.card .cost .bigNum{-webkit-text-stroke:2.6px #160a02}
+.cHead{overflow:visible}
+
+/* hero/foe HP: huge numeral in a clean bar */
+.hpBar{height:30px;flex-basis:30px;border-radius:15px;border:2px solid rgba(232,179,77,.75);
+  background:rgba(4,6,12,.88);box-shadow:inset 0 3px 8px rgba(0,0,0,.9),0 3px 9px rgba(0,0,0,.55)}
+.hpText{gap:6px;font-size:17px}
+.hpText b{font-family:var(--num);font-size:24px;letter-spacing:-1px;color:#fff;
+  -webkit-text-stroke:2px #160a02;paint-order:stroke fill;
+  text-shadow:0 2px 0 rgba(22,10,2,.95),0 3px 7px rgba(0,0,0,.9)}
+.hpText .hpMax{font-family:var(--num);font-size:14px;color:#ffe9b8}
+.hpHeart{width:18px;height:18px;flex-basis:18px}
+
+/* energy: huge gold numeral, simple coin pips */
+.energyNum b{font-family:var(--num);font-size:56px;letter-spacing:-2px;
+  color:#ffd94d;background:none;-webkit-background-clip:initial;background-clip:initial;
+  -webkit-text-stroke:3px #160a02;paint-order:stroke fill;
+  filter:none;text-shadow:0 3px 0 rgba(22,10,2,.95),0 5px 12px rgba(0,0,0,.9),
+    0 0 22px rgba(255,190,90,.55)}
+.energyNum span{font-family:var(--num);font-size:19px;color:#ffe9b8;
+  -webkit-text-stroke:1.6px #160a02;paint-order:stroke fill}
+.coin{width:24px;height:24px;border-radius:50%;border:2px solid #7a4a10;
+  background:radial-gradient(circle at 38% 30%,#fff3cf,#f2c14e 55%,#b57a16);
+  box-shadow:0 3px 7px rgba(0,0,0,.65),inset 0 0 0 2px rgba(255,248,220,.55)}
+.coin::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;
+  transform:translate(-50%,-50%) rotate(45deg);border:1.5px solid rgba(90,52,8,.9);
+  background:rgba(255,243,207,.85)}
+.coin.spent{filter:grayscale(.9) brightness(.45)}
+
+/* round + stage: clean big numerals, plain discs */
+.wRound b{font-family:var(--num);font-size:26px;letter-spacing:-1px;color:#ffd94d;
+  background:none;-webkit-background-clip:initial;background-clip:initial;filter:none;
+  -webkit-text-stroke:2px #160a02;paint-order:stroke fill;
+  text-shadow:0 2px 0 rgba(22,10,2,.95),0 0 14px rgba(255,190,90,.6)}
+.pip{width:30px;height:30px;font-family:var(--num);font-size:16px;border-radius:50%;
+  border:2px solid rgba(232,179,77,.8);background:rgba(10,14,26,.9);color:#ffe9b8;
+  box-shadow:0 4px 10px rgba(0,0,0,.65);text-shadow:0 2px 4px rgba(0,0,0,.9)}
+.pip.done{background:#f2c14e;color:#2a1402;border-color:#ffe9b8;text-shadow:none}
+.pip.now{background:#e07c2b;color:#fff;border-color:#fff;
+  box-shadow:0 0 0 2px rgba(255,217,138,.55),0 0 18px rgba(255,190,90,.95)}
+
+/* overlay + damage numerals: same display language */
+.statBox .v{font-family:var(--num);font-size:54px;letter-spacing:-2px;color:#ffd94d;
+  background:none;-webkit-background-clip:initial;background-clip:initial;filter:none;
+  -webkit-text-stroke:3px #160a02;paint-order:stroke fill;
+  text-shadow:0 3px 0 rgba(22,10,2,.95),0 5px 12px rgba(0,0,0,.9)}
+.dmgNum{font-family:var(--num);font-size:40px;letter-spacing:-1px;
+  -webkit-text-stroke:3px rgba(40,4,6,.95);paint-order:stroke fill}
+.shieldBadge,.statusChip{font-family:var(--num);letter-spacing:.4px}
+/* 9b zoom-check: blade visible behind ATK numeral, stats clear of suit tag, cost clear of name */
+.stat.atk .bigIcon{transform:translate(-40%,-60%)}
+.card.onBoard .stats{bottom:30px}
+.card.inHand .stats{bottom:56px}
+.card .cost,.card.small .cost{flex-basis:40px;width:40px;height:40px;font-size:27px;margin-left:-2px}
+.card .cName{font-size:14.5px}
+/* 9c: LANGKA ribbon above the big numerals, never over them */
+.card.inHand .rareTag{bottom:96px}
+.card.onBoard .rareTag{bottom:88px}
+.draftPick .rareTag{bottom:104px}
+/* 9d: LANGKA at top centre of art (inside art box, clear of numerals) */
+.card .rareTag,.draftPick .rareTag{top:6px;bottom:auto}
+.card.inHand .rareTag,.card.onBoard .rareTag,.draftPick .card .rareTag{top:6px;bottom:auto}
+/* 9e: selected hand card lift lowered so its name clears the board/message bar */
+.card.inHand.selected{transform:rotate(0deg) translateY(-6px) scale(1.02)}
+
+/* ================================================================
+   Revision 10 (18 Dec 22:28, fadli: "dsru cari biar bagusnya aja
+   gbisa"). Reference-first rebuild, pattern copied from boards
+   actually looked at (montage in reference-compare/):
+   Hearthstone = one calm board surface, huge negative space,
+   minions are plain tokens, numbers small at token base, HUD
+   only in corners. Runeterra = board units are WIDE art tiles,
+   stats are two small trapezoid tabs (orange ATK / red HP) at
+   bottom centre, no name/suit pill/text on board units, hand
+   cards full-art at bottom edge. Snap = three lanes on a dark
+   environment, almost no chrome.
+   Ours was the opposite: busy photo everywhere, ten framed
+   rectangles each with name+art+heart+sword+suit pill+text,
+   plus text clusters on both rails. So: mute the photo into a
+   dark mat, board units become wide tiles, hand cards become
+   full-bleed art, stats become LoR tabs, chrome is deleted.
+   ================================================================ */
+:root{--num:"Noto Sans Display","Noto Sans","DejaVu Sans",sans-serif;
+  --disp:"Noto Serif Display",Georgia,serif}
+body{font-family:var(--num)}
+#backdrop{filter:brightness(.5) saturate(.72) contrast(1.02)}
+#backdropShade{background:
+  radial-gradient(ellipse 78% 72% at 50% 46%,rgba(6,10,16,.18),rgba(4,6,12,.78) 82%),
+  linear-gradient(180deg,rgba(4,6,12,.72),transparent 22%,transparent 74%,rgba(4,6,12,.82))}
+#table{left:18px;right:18px;top:40px;bottom:0;border:none;border-radius:0;
+  background:radial-gradient(ellipse 66% 88% at 50% 48%,rgba(24,34,38,.62),rgba(10,14,20,.30) 72%,transparent);
+  box-shadow:none}
+#table::after{display:none}
+.zone{gap:8px;padding:2px 10px}
+.zoneMain{gap:2px}
+#topBar{height:42px;padding:4px 18px;background:linear-gradient(180deg,rgba(4,6,12,.88),transparent)}
+.brand{display:none}
+#weatherBanner{font-size:13px}
+#weatherBanner .wName{padding:3px 14px;border-color:rgba(255,217,138,.28);background:rgba(8,12,20,.72)}
+.wWeather{font-family:var(--disp);font-size:15px}
+.wRound b{font-size:17px;-webkit-text-stroke:0;text-shadow:0 2px 5px #000}
+.pip{width:24px;height:24px;font-size:12px;border-width:1.5px}
+#muteBtn{padding:4px 10px;font-size:10px;background:rgba(8,12,20,.72)}
+
+/* rails: portrait + HP only, everything else deleted */
+.portrait,#intentBox,#energyBox{width:148px;flex:0 0 148px;background:none;border:none;box-shadow:none}
+.portrait{align-items:center;justify-content:center;gap:2px}
+.portrait .faceImg,#foePortrait .faceImg,#heroPortrait .faceImg{
+  width:78px;height:78px;flex:0 0 78px;margin:0;border-radius:50%;object-fit:cover;
+  border:2.5px solid rgba(232,196,120,.85);box-shadow:0 8px 20px rgba(0,0,0,.75)}
+.portrait .pName{font-family:var(--disp);font-size:15px;padding:2px 0 0}
+.portrait .pTitle,.portrait .pFoot,.portraitEmblem,.biasIcons{display:none}
+.hpBar{width:118px;height:20px;flex:0 0 20px;margin:2px 0 0;border-radius:10px;
+  border:1.5px solid rgba(255,220,160,.55)}
+.hpText b{font-size:15px}.hpText .hpMax{font-size:11px}
+.shieldBadge{top:auto;bottom:-4px;right:14px;font-size:10px;padding:1px 8px}
+
+/* intent + energy: one compact cluster each */
+#intentBox,#energyBox{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center}
+#intentBox .boxTitle,#energyBox .boxTitle,#intentBox .intentSub,.energyEmblem,.relicTitle{display:none}
+#intentBox .intentIcon{width:42px;height:42px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.8))}
+#intentBox .intentMain{font-family:var(--disp);font-size:24px;letter-spacing:3px;line-height:1}
+#intentBox .intentLane{font-size:13px;font-weight:800;color:#ffd98a}
+.counterPill{font-size:12px;padding:3px 10px 3px 6px;border-radius:999px;background:rgba(8,12,20,.78)}
+.energyNum b{font-size:52px;-webkit-text-stroke:0;color:#ffd94d;text-shadow:0 3px 0 rgba(22,10,2,.9),0 6px 16px rgba(0,0,0,.9)}
+.energyNum span{font-size:18px}
+.coinRow{gap:3px;margin-top:2px;min-height:18px}
+.coin{width:18px;height:18px}
+.auraTag{display:none}
+#energyBox .deckInfo{font-size:10.5px;color:rgba(230,218,200,.75)}
+.relicTray{margin-top:2px}
+.relicChip{padding:3px 10px;border-radius:999px;background:rgba(8,12,20,.78)}
+.relicEmpty{display:none}
+
+/* foe hand: small backs only */
+.foeHand{min-height:36px;padding:0}
+.foeHand .cardBack{width:32px;height:44px;margin-left:-14px;border-width:1.5px}
+.handCount{display:none}
+
+/* lanes: no boxes, just ground shadow slots on the mat */
+.lanes{gap:20px}
+.lane{width:238px;height:126px;border:none;border-radius:14px;background:none;box-shadow:none}
+.lane .laneLabel{display:none}
+.laneEmblem{opacity:.5}
+.lane.intentLane{box-shadow:inset 0 0 0 2px rgba(255,120,90,.75),0 0 34px rgba(255,90,60,.35)}
+.lane.targetable{box-shadow:inset 0 0 0 2px rgba(255,224,150,.9),0 0 34px rgba(255,190,90,.5)}
+.lane .slotCard{left:0;top:0;transform:none;width:100%;height:100%}
+.slotCard.attacking{animation:attackLunge10 .5s ease both}
+@keyframes attackLunge10{0%,100%{transform:translateY(0)}45%{transform:translateY(-14px) scale(1.04)}}
+
+/* ---- board unit = Runeterra wide tile ---- */
+.card.onBoard{width:238px;height:126px;border-radius:12px;overflow:visible;
+  border:2px solid rgba(198,210,220,.55);background:#0b0f1c;
+  box-shadow:0 14px 28px rgba(0,0,0,.72)}
+.card.onBoard.foeCard{border-color:rgba(255,150,120,.65)}
+.card.onBoard .art{position:absolute;inset:0;border-radius:10px;overflow:hidden}
+.card.onBoard .cHead{position:absolute;left:0;right:0;top:0;z-index:4;padding:5px 10px;
+  background:linear-gradient(180deg,rgba(4,6,12,.82),transparent);border:none}
+.card.onBoard .cost{display:none}
+.card.onBoard .cName{font-family:var(--disp);font-size:15px;font-weight:800;letter-spacing:.4px;
+  color:#fff;text-shadow:0 2px 5px #000;white-space:nowrap;overflow:hidden}
+.card.onBoard .cFoot{position:absolute;right:7px;top:34px;z-index:4;padding:0;background:none;border:none}
+.card.onBoard .cText{display:none}
+.card.onBoard .suitTag{padding:2px 8px 2px 4px;font-size:9.5px;border-radius:999px;background:rgba(4,6,12,.72)}
+.card.onBoard .rareTag{top:32px;left:8px;right:auto}
+.card.onBoard .statusRow{top:32px;left:auto;right:8px}
+
+/* ---- hand card = full-bleed art ---- */
+.heroHand{min-height:204px}
+.card.inHand,.draftPick .card{width:150px;height:200px;border-radius:13px;overflow:visible;
+  border:2px solid rgba(198,210,220,.6);background:#0b0f1c;
+  box-shadow:0 16px 32px rgba(0,0,0,.78)}
+.draftPick .card{width:176px;height:236px}
+.card.inHand .art,.draftPick .card .art{position:absolute;inset:0;border-radius:11px;overflow:hidden}
+.card.inHand .cHead,.draftPick .card .cHead{position:absolute;left:0;right:0;top:0;z-index:4;
+  padding:7px 9px 16px;background:linear-gradient(180deg,rgba(4,6,12,.88),transparent);border:none;
+  display:flex;align-items:flex-start;gap:7px}
+.card.inHand .cName,.draftPick .card .cName{font-family:var(--disp);font-size:15.5px;font-weight:800;
+  line-height:1.08;color:#fff;text-shadow:0 2px 5px #000}
+.card.inHand .cFoot,.draftPick .card .cFoot{position:absolute;left:0;right:0;bottom:0;z-index:4;
+  padding:20px 9px 26px;background:linear-gradient(0deg,rgba(4,6,12,.94) 55%,transparent);border:none}
+.card.inHand .suitTag,.draftPick .card .suitTag{font-size:9.5px;padding:1px 8px 1px 4px;border-radius:999px;background:rgba(255,255,255,.12)}
+.card.inHand .cText,.draftPick .card .cText{font-size:10.5px;line-height:1.25;color:#e9e2d4;margin-top:3px}
+.card.inHand .rareTag,.draftPick .rareTag{top:44px;left:8px;right:auto;bottom:auto}
+.card.inHand.selected{transform:rotate(0deg) translateY(-14px) scale(1.05);
+  box-shadow:0 24px 44px rgba(0,0,0,.85),0 0 0 2.5px #ffd94d,0 0 36px rgba(255,190,80,.85)}
+.card.inHand:hover{transform:rotate(0deg) translateY(-18px) scale(1.07)}
+
+/* cost = plain blue gem disc, number only */
+.card .cost,.card.small .cost,.draftPick .card .cost{flex:0 0 34px;width:34px;height:34px;margin:-3px 0 0 -3px;
+  border-radius:50%;display:grid;place-items:center;position:relative;z-index:5;
+  background:radial-gradient(circle at 36% 28%,#9fdcff,#1d7fc4 55%,#0b3d6e);
+  border:2px solid rgba(220,240,255,.85);box-shadow:0 5px 12px rgba(0,0,0,.7)}
+.card .cost .bigIcon{display:none}
+.card .cost .bigNum{position:static;font-family:var(--num);font-size:19px;font-weight:900;color:#fff;
+  -webkit-text-stroke:0;text-shadow:0 2px 3px rgba(0,20,40,.9)}
+
+/* stats = Runeterra tabs: orange ATK / red HP trapezoids, centre */
+.stats{position:absolute;left:50%;right:auto;transform:translateX(-50%);z-index:6;
+  display:flex;gap:3px;justify-content:center}
+.card.onBoard .stats{bottom:-11px}
+.card.inHand .stats{bottom:-11px}
+.draftPick .card .stats{bottom:-12px}
+.stat,.card.onBoard .stat,.draftPick .stat{width:44px;height:32px;padding:0;display:grid;place-items:center;
+  clip-path:polygon(12% 0,88% 0,100% 100%,0 100%);border:none;border-radius:0;filter:drop-shadow(0 4px 6px rgba(0,0,0,.65))}
+.stat .bigIcon{display:none}
+.stat .bigNum{position:static;font-family:var(--num);font-size:21px;font-weight:900;color:#fff;
+  -webkit-text-stroke:0;text-shadow:0 2px 3px rgba(60,10,0,.85);line-height:1}
+.stat.atk{background:linear-gradient(180deg,#ffb03a,#e06a12)}
+.stat.hp{background:linear-gradient(180deg,#f0564a,#b81616)}
+.stat.wounded{background:linear-gradient(180deg,#a05ac8,#5e2a86)}
+.stat.buffed{filter:drop-shadow(0 0 8px rgba(255,220,120,.95))}
+.spellKind{font-size:11px;letter-spacing:2px;padding:5px 16px;border-radius:6px;
+  background:linear-gradient(180deg,#7a4ac8,#4a2486);color:#fff}
+.statusChip{font-size:9.5px;padding:2px 8px;border-radius:999px}
+
+/* mid bar: message one thin line, end turn the only bright CTA */
+#midBar{min-height:38px;flex:0 0 38px;gap:14px;padding:0 10px}
+#suitWheel{display:none}
+#messageLog{flex:1;text-align:center;font-size:14.5px;font-weight:800;background:none;border:none;
+  box-shadow:none;text-shadow:0 2px 6px #000;padding:2px 8px}
+#messageLog small{display:inline;font-size:12px;color:#ffd98a;margin-left:8px}
+#endTurnBtn{border-radius:999px;padding:10px 30px 9px;font-family:var(--disp);font-size:16px;
+  letter-spacing:2px;color:#2a1402;background:linear-gradient(180deg,#ffe9a8,#f2b93c 55%,#c9821a);
+  border:2px solid #fff0c0;box-shadow:0 10px 24px rgba(0,0,0,.7),0 0 26px rgba(255,190,80,.45)}
+#endTurnBtn span{display:none}
+#endTurnBtn:disabled{filter:grayscale(.6) brightness(.7)}
+
+/* Revision 10b: geometry fixes measured from first render.
+   Rev8 absolute layout still governs zones/hand/message, so
+   positions are set explicitly here instead of assumed flow. */
+#backdrop{filter:brightness(.62) saturate(.78)}
+.lane{height:142px}
+#foeZone{height:238px}
+#heroZone{height:392px}
+#messageLog{top:276px;width:760px}
+.heroHand{bottom:30px;height:212px}
+.card .stats{left:50%!important;right:auto!important;width:auto;
+  transform:translateX(-50%);justify-content:center}
+.card.onBoard .cost{display:none!important}
+.card.onBoard .cHead{padding-left:12px}
+.card.onBoard .statusRow{left:8px;right:auto;top:36px}
+.card.onBoard .rareTag{left:8px;top:62px}
+.card.inHand .rareTag{left:8px;top:48px;transform:none}
+.shieldBadge{position:static;margin-top:3px}
+#endTurnBtn{bottom:308px}
+.stat.atk{background:linear-gradient(180deg,#ffb03a,#e06a12)!important}
+.stat.hp{background:linear-gradient(180deg,#f0564a,#b81616)!important}
+.stat.wounded{background:linear-gradient(180deg,#a05ac8,#5e2a86)!important}
+
+/* Revision 10c: message clear of hero tiles, empty lane is
+   ground only (Snap pattern), CTA clear of the right tile. */
+#backdrop{filter:brightness(.68) saturate(.8)}
+#messageLog{top:250px;width:700px;font-size:13.5px}
+.lane{background:none}
+.laneEmblem{opacity:.28}
+.laneEmblem span{display:none}
+#endTurnBtn{right:14px;bottom:296px;padding:11px 22px;font-size:14.5px}
+/* Revision 10d: sub-message off the cover line (was truncating). */
+#messageLog small{display:none}
+
+/* ================================================================
+   Revision 11 (18 Dec 23:03, fadli sent the reference himself:
+   "tuh coba lu liat punya orang bagus coba punya lu jelek bgt").
+   Top half of his crop = Hearthstone: bright plain brown table,
+   huge empty centre, hero top-centre, oval minion tokens in two
+   facing rows with small numerals at token base, hero bottom,
+   mana bottom-right. Rev10 dark tiles on black were the opposite.
+   So the board becomes a scene: carved wooden pasar malam table
+   fills the screen, units are upright oval tokens standing on it
+   with ground shadows, heroes are arched portraits centre-top /
+   bottom-left, hand fans along the bottom edge.
+   ================================================================ */
+#backdrop{filter:brightness(.96) saturate(1.04)}
+#backdropShade{background:
+  radial-gradient(ellipse 96% 92% at 50% 46%,transparent 62%,rgba(43,20,5,.42) 100%)}
+#lanternStrings{display:none}
+#table{background:none}
+
+/* top bar: round pill left, stage + sound right, centre free */
+#topBar{height:44px;padding:6px 20px;gap:12px;justify-content:flex-start;
+  background:linear-gradient(180deg,rgba(43,20,5,.55),transparent)}
+#weatherBanner{flex:none;text-align:left;font-size:13px}
+#weatherBanner .wName{background:rgba(43,20,5,.82);border:1.5px solid rgba(255,217,138,.65);
+  color:#ffe9b8;padding:4px 16px;box-shadow:0 4px 12px rgba(43,20,5,.55)}
+.wRound b{font-size:18px;color:#ffd94d}
+#progressPips{margin-left:auto}
+.pip{width:26px;height:26px;background:rgba(43,20,5,.82);color:#ffe9b8;
+  border:1.5px solid rgba(255,217,138,.65)}
+.pip.done{background:#f2c14e;color:#2a1402}
+.pip.now{background:#e07c2b;color:#fff;border-color:#fff}
+#muteBtn{background:rgba(43,20,5,.82);color:#ffe9b8;border:1.5px solid rgba(255,217,138,.65)}
+
+/* zones: foe top half, hero bottom half, wide empty centre */
+#foeZone{top:0;height:332px}
+#heroZone{bottom:0;height:388px}
+.zoneMain{width:920px}
+#foeZone .zoneMain{top:132px}
+#heroZone .zoneMain{top:4px}
+.lanes{gap:28px}
+.lane{width:214px;height:154px;border:none;border-radius:50%;background:
+  radial-gradient(ellipse 62% 20% at 50% 90%,rgba(43,20,5,.5),transparent 70%)}
+.laneEmblem{opacity:.4}
+.laneEmblemIcon{width:30px;height:30px}
+.lane.targetable{box-shadow:inset 0 0 0 3px rgba(255,240,190,.95),
+  inset 0 0 46px rgba(255,200,90,.55);border-radius:50%}
+.lane.intentLane{box-shadow:inset 0 0 0 3px rgba(255,110,80,.9),
+  inset 0 0 46px rgba(255,90,60,.45);border-radius:50%}
+.lane.intentLane::before{top:-6px;right:6px;background:rgba(120,26,12,.92);color:#ffe9b8}
+.lane .slotCard{left:50%;top:2px;transform:translateX(-50%);width:122px;height:150px}
+.slotCard.attacking{animation:attackLunge10 .5s ease both}
+
+/* foe hand backs peek at the top edge, behind the hero portrait */
+#foeHand{position:absolute;left:50%;top:-134px;transform:translateX(-50%);
+  height:52px;min-height:52px;z-index:1}
+.foeHand .cardBack{width:38px;height:52px;margin-left:-16px;
+  border:2px solid rgba(255,217,138,.8);border-radius:9px;
+  background:linear-gradient(160deg,#7a3c10,#4a2208);
+  box-shadow:0 6px 14px rgba(43,20,5,.6)}
+
+/* heroes: arched portrait, name plate, red HP badge (HS pattern) */
+.portrait{width:168px;flex:none;display:flex;flex-direction:column;
+  align-items:center;position:absolute;z-index:12}
+#foePortrait{left:50%;transform:translateX(-50%);top:8px}
+#heroPortrait{left:58px;bottom:16px;top:auto;transform:none}
+.portrait .faceImg,#foePortrait .faceImg,#heroPortrait .faceImg{
+  width:98px;height:98px;flex:0 0 98px;margin:0;object-fit:cover;object-position:50% 12%;
+  border-radius:50% 50% 16px 16px/42% 42% 16px 16px;
+  border:3.5px solid #e8b34d;
+  box-shadow:0 12px 26px rgba(43,20,5,.65),inset 0 0 0 2px rgba(255,243,207,.7)}
+.portrait .pName{position:relative;z-index:2;margin-top:-15px;padding:3px 16px;
+  font-family:var(--disp);font-size:15.5px;font-weight:800;color:#ffe9b8;white-space:nowrap;
+  background:linear-gradient(180deg,#5c3410,#3a1f06);border:1.5px solid rgba(255,217,138,.8);
+  border-radius:999px;box-shadow:0 6px 14px rgba(43,20,5,.6);text-shadow:0 1px 3px #000}
+.hpBar{position:absolute;right:14px;top:62px;width:46px;height:46px;flex:none;margin:0;
+  border-radius:50%;border:2.5px solid #ffe9b8;overflow:visible;
+  background:radial-gradient(circle at 36% 28%,#ff9d8a,#d63a2a 55%,#8f1408);
+  box-shadow:0 8px 18px rgba(43,20,5,.65)}
+.hpFill{display:none}
+.hpText{font-size:15px}
+.hpText .hpHeart,.hpText .hpMax{display:none}
+.hpText b{font-family:var(--num);font-size:21px;color:#fff;-webkit-text-stroke:0;
+  text-shadow:0 2px 3px rgba(60,4,0,.9)}
+.shieldBadge{position:absolute;left:14px;top:62px;right:auto;bottom:auto;margin:0;
+  background:linear-gradient(180deg,#3a8ab5,#1d527a);color:#fff;border:2px solid #dff4ff;
+  border-radius:999px;padding:2px 10px;font-size:10.5px;box-shadow:0 6px 14px rgba(43,20,5,.55)}
+
+/* intent bubble beside the foe hero */
+#intentBox{position:absolute;left:calc(50% + 108px);right:auto;top:30px;width:196px;
+  align-items:flex-start;text-align:left;gap:2px;padding:10px 16px 11px;
+  background:rgba(43,20,5,.85);border:1.5px solid rgba(255,217,138,.65);border-radius:18px;
+  box-shadow:0 10px 24px rgba(43,20,5,.6);color:#ffe9b8;z-index:12}
+#intentBox .intentIcon{width:34px;height:34px;margin:0}
+#intentBox .intentMain{font-size:23px;color:#fff}
+#intentBox .intentLane{color:#ffd98a;font-size:13.5px}
+.counterPill{background:rgba(255,233,184,.16);color:#ffe9b8;border:1px solid rgba(255,217,138,.5)}
+
+/* ---- board unit = upright oval token standing on the table ---- */
+.card.onBoard{width:122px;height:150px;border-radius:50% 50% 47% 47%/41% 41% 37% 37%;
+  overflow:visible;background:#2a1402;border:4px solid #e8b34d;
+  box-shadow:0 18px 30px rgba(43,20,5,.65),inset 0 0 0 2px rgba(255,243,207,.75)}
+.card.onBoard.foeCard{border-color:#d98a5c;
+  box-shadow:0 18px 30px rgba(43,20,5,.65),inset 0 0 0 2px rgba(255,220,190,.7)}
+.card.onBoard .art{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
+.card.onBoard .artImg{object-position:50% 38%}
+.card.onBoard .cHead{position:absolute;left:50%;right:auto;top:auto;bottom:-13px;
+  transform:translateX(-50%);z-index:7;padding:0;background:none;border:none;width:max-content}
+.card.onBoard .cName{font-family:var(--disp);font-size:12.5px;font-weight:800;color:#ffe9b8;
+  white-space:nowrap;padding:2px 12px;background:linear-gradient(180deg,#5c3410,#3a1f06);
+  border:1.5px solid rgba(255,217,138,.8);border-radius:999px;
+  box-shadow:0 6px 14px rgba(43,20,5,.6);text-shadow:0 1px 3px #000}
+.card.onBoard .cFoot{position:absolute;left:2px;right:auto;top:16px;z-index:6;padding:0}
+.card.onBoard .suitTag{font-size:0;padding:4px;border-radius:50%;
+  background:rgba(43,20,5,.85);border:1.5px solid rgba(255,217,138,.75)}
+.card.onBoard .suitTag .suitIcon{width:19px;height:19px}
+.card.onBoard .rareTag{top:-8px;left:50%;right:auto;transform:translateX(-50%)}
+.card.onBoard .statusRow{top:14px;right:-6px;left:auto}
+.card.onBoard .stats{left:0;right:0;bottom:4px;transform:none;width:auto;
+  display:flex;justify-content:space-between;padding:0 2px}
+
+/* numerals: small, ATK yellow left / HP red right, no tabs/orbs */
+.stat,.card.onBoard .stat,.draftPick .stat{width:auto;height:auto;padding:0;
+  clip-path:none;border:none;border-radius:0;background:none!important;filter:none;
+  display:grid;place-items:center}
+.stat .bigNum{font-family:var(--num);font-size:27px;font-weight:900;line-height:1;
+  -webkit-text-stroke:2px rgba(43,20,5,.95);paint-order:stroke fill;
+  text-shadow:0 2px 0 rgba(43,20,5,.95),0 4px 8px rgba(43,20,5,.7)}
+.stat.atk .bigNum{color:#ffd94d}
+.stat.hp .bigNum{color:#ff6a55}
+.stat.wounded .bigNum{color:#f2e6ff}
+.stat.buffed .bigNum{color:#8aff9a}
+.card.inHand .stats,.draftPick .card .stats{left:0;right:0;bottom:5px;transform:none;
+  width:auto;display:flex;justify-content:space-between;padding:0 8px}
+.spellKind{background:linear-gradient(180deg,#7a4ac8,#4a2486);color:#fff;
+  border:1.5px solid rgba(255,233,184,.8)}
+
+/* hand: fan along the bottom edge, gold-framed full-art cards */
+.heroHand{bottom:8px;height:206px}
+.card.inHand,.draftPick .card{width:146px;height:196px;border-radius:14px;
+  border:3px solid #c98f2e;background:#2a1402;
+  box-shadow:0 18px 34px rgba(43,20,5,.7),inset 0 0 0 1.5px rgba(255,243,207,.6)}
+.draftPick .card{width:176px;height:236px}
+.card.inHand{transform:rotate(var(--tilt,0deg)) translateY(calc(12px + var(--arc,0px)))}
+.card.inHand:hover{transform:rotate(0deg) translateY(-24px) scale(1.08);z-index:30!important}
+.card.inHand.selected{transform:rotate(0deg) translateY(-18px) scale(1.05);z-index:31!important;
+  box-shadow:0 26px 46px rgba(43,20,5,.8),0 0 0 3px #fff0c0,0 0 40px rgba(255,200,90,.95)}
+.card.inHand .cFoot,.draftPick .card .cFoot{padding:22px 10px 34px;
+  background:linear-gradient(0deg,rgba(26,12,2,.95) 58%,transparent)}
+.card.inHand .rareTag,.draftPick .rareTag{top:46px;left:8px}
+
+/* message line between the two rows, end turn right, mana right */
+#messageLog{top:294px;width:720px;font-size:14.5px;color:#ffe9b8;
+  background:rgba(43,20,5,.85);border:1.5px solid rgba(255,217,138,.55);
+  border-radius:999px;padding:5px 20px;box-shadow:0 8px 20px rgba(43,20,5,.55);
+  text-shadow:0 1px 3px #000}
+#endTurnBtn{right:30px;bottom:auto;top:344px;padding:14px 30px;font-size:16px;
+  border-radius:14px;color:#2a1402;
+  background:linear-gradient(180deg,#ffe9a8,#f2b93c 55%,#c9821a);
+  border:2.5px solid #fff0c0;box-shadow:0 12px 26px rgba(43,20,5,.65),0 0 28px rgba(255,190,80,.5)}
+#energyBox{right:34px;bottom:20px;width:196px;align-items:flex-end;text-align:right}
+.energyNum b{font-size:48px;color:#ffd94d;-webkit-text-stroke:2.5px rgba(43,20,5,.95);
+  paint-order:stroke fill;text-shadow:0 3px 0 rgba(43,20,5,.95),0 6px 14px rgba(43,20,5,.7)}
+.energyNum span{color:#ffe9b8;-webkit-text-stroke:1.2px rgba(43,20,5,.9)}
+.coinRow{justify-content:flex-end}
+#energyBox .deckInfo,.relicChip{color:#ffe9b8;background:rgba(43,20,5,.82);
+  border:1px solid rgba(255,217,138,.5);border-radius:999px;padding:3px 12px}
+.relicTray{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+
+/* overlay screens: warm dark wood over the table */
+.screen{background:radial-gradient(ellipse 80% 74% at 50% 44%,rgba(58,31,6,.72),rgba(26,12,2,.95) 86%)}
+.howCard,.foeCardMini,.statBox{background:linear-gradient(180deg,rgba(92,52,16,.94),rgba(43,20,5,.96));
+  border:1.5px solid rgba(255,217,138,.55)}
+
+/* Revision 11b: measured fixes from first scene render. Rev10b
+   forced .stats centred with !important, clustering the numerals;
+   hand fan sat 14-20px below the frame; foe HP badge hid behind
+   the name plate; shield pill covered the hero face. */
+.card .stats{left:0!important;right:0!important;width:auto!important;transform:none!important}
+.card.inHand{transform:rotate(var(--tilt,0deg)) translateY(calc(1px + var(--arc,0px)))}
+.hpBar{z-index:3;right:4px}
+.shieldBadge{left:-26px;top:72px;z-index:3}
+#foeHand{left:calc(50% - 205px);transform:none}
+#intentBox{flex-direction:row;flex-wrap:wrap;align-items:center;width:188px;column-gap:10px}
+#intentBox .intentLane{width:100%}
+.lane.targetable{box-shadow:inset 0 0 0 2px rgba(255,240,190,.6),
+  inset 0 0 40px rgba(255,200,90,.4)}
+#messageLog{width:auto;max-width:780px;white-space:nowrap}
+.card.onBoard .statusRow{z-index:8}
+
+/* Revision 11c: rev8 ID rules left-aligned portrait contents,
+   truncating the foe name plate under the HP badge and pushing
+   the shield pill off-frame. Centre contents, badge clear. */
+#foePortrait,#heroPortrait{align-items:center}
+.hpBar{right:-16px;top:56px}
+.shieldBadge{left:2px;top:80px}
+.heroHand{bottom:16px}
+.lane.targetable{box-shadow:inset 0 0 0 2px rgba(255,240,190,.38),
+  inset 0 0 40px rgba(255,200,90,.28)}
+
+/* Revision 11d: title heading clipped at frame top; shield pill
+   covered the hero name plate; foe HP badge touched intent box. */
+.screen{justify-content:flex-start;padding:16px 60px 12px}
+.screen h1{font-size:56px}
+.screen h2{font-size:25px;margin-top:6px}
+.screen .tagline{margin-top:10px;font-size:15.5px}
+.foeRow{margin-top:14px}
+.howRow{margin-top:14px}
+.bigBtn{margin-top:16px;padding:12px 48px}
+.keysHint{margin-top:10px}
+#heroPortrait .shieldBadge{left:50%;transform:translateX(-50%);top:-17px}
+#foePortrait .shieldBadge{left:-22px;top:36px}
+#intentBox{left:calc(50% + 134px)}
+
+/* Revision 11e: portrait overflow clipped shield/HP badges;
+   draft LANGKA ribbon sat on the cost gem; end screens floated
+   at the top with empty bottom half. */
+.portrait{overflow:visible}
+#intentBox{left:calc(50% + 152px)}
+.draftPick .card .rareTag{top:48px;left:8px;right:auto;bottom:auto}
+.screen:has(.draftRow),.screen:has(.relicRow),.screen:has(.statGrid){padding-top:84px}
+/* Revision 11f: hero HP badge clear of the selected hand card. */
+#heroPortrait{left:42px}
+
+/* revision 12: legendary rare frame, epic genre expansion */
+.card.rare{border:3px solid #ffe27a;box-shadow:0 0 0 2px #7a4d00,0 0 22px 6px rgba(255,190,40,.75),0 14px 28px rgba(0,0,0,.65)}
+.card.rare .rareTag{background:linear-gradient(90deg,#8a5a00,#ffe27a,#fff3b0,#ffe27a,#8a5a00);color:#3a2400;box-shadow:0 0 12px rgba(255,210,60,.9)}
+/* revision 12b: message line clear of bottom token heads */
+#messageLog{top:294px}
+/* revision 12c: message pill narrow enough to clear both bottom tokens */
+#messageLog{width:auto;max-width:540px;font-size:13.5px;padding:5px 18px}
+
+/* revision 13: dark world backdrop — blood moon, fortress, fog,
+   obsidian ground. Shade lightened so the moon/fortress read;
+   HUD panels deepened to match the night palette. */
+#backdropShade{background:
+  radial-gradient(ellipse 96% 92% at 50% 46%,transparent 60%,rgba(2,2,8,.5) 100%),
+  linear-gradient(180deg,rgba(2,2,10,.35),transparent 20%,transparent 76%,rgba(2,2,10,.55))}
+#intentBox{background:linear-gradient(180deg,rgba(16,8,18,.92),rgba(8,4,12,.94));
+  border:1.5px solid rgba(255,120,90,.45)}
+#messageLog{background:linear-gradient(180deg,rgba(16,8,18,.92),rgba(8,4,12,.94));
+  border:1.5px solid rgba(255,170,110,.4)}
+.lane.targetable{box-shadow:inset 0 0 0 2px rgba(255,160,110,.55),
+  inset 0 0 40px rgba(255,90,50,.35)}
+.screen{background:
+  linear-gradient(180deg,rgba(4,2,10,.55),rgba(4,2,10,.72) 60%,rgba(4,2,10,.9)),
+  url("assets/bg.jpg") center 42%/cover}
