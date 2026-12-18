@@ -18,15 +18,20 @@ LD.planIntent = function (run) {
   } else {
     suit = LD.rng.pick(duel.opponent.deckBias);
   }
-  /* Aim at the lane where the player looks weakest, or an empty lane. */
+  /* Intent lane by personality: Darma blocks your strongest lane,
+     Roro hunts a creature to poison/stun, Ratu rushes the empty lane. */
   let bestLane = 0, bestScore = -Infinity;
   for (let lane = 0; lane < 3; lane++) {
     const mine = foe.lanes[lane];
     const theirs = duel.hero.lanes[lane];
     let score = LD.rng.next() * 1.5;
     if (!mine) score += 3;
-    if (!theirs) score += 2.5;
-    else score += LD.suitBonus(suit, theirs.def.suit) * 2 - theirs.hp * 0.3;
+    if (!theirs) score += duel.opponent.face === 'ratu' ? 5 : 2.5;
+    else {
+      score += LD.suitBonus(suit, theirs.def.suit) * 2 - theirs.hp * 0.3;
+      if (duel.opponent.face === 'darma') score += theirs.def.atk * 1.1;
+      if (duel.opponent.face === 'roro') score += 2.6 + theirs.def.atk * 0.5;
+    }
     if (score > bestScore) { bestScore = score; bestLane = lane; }
   }
   duel.intent = { suit: suit, lane: bestLane };
@@ -46,7 +51,7 @@ function scoreCreaturePlay(run, def, lane) {
     const dealt = atk + LD.suitBonus(def.suit, defender.def.suit);
     if (dealt >= defender.hp) score += 4 + defender.def.atk;      // winning trade
     else score += dealt * 0.35;
-    const back = LD.effectiveAtk(duel, defender) + LD.suitBonus(defender.def.suit, def.suit);
+    const back = LD.effectiveAtk(duel, defender, hero) + LD.suitBonus(defender.def.suit, def.suit);
     if (back >= def.hp && !def.shield) score -= 2.2;              // dies on the crack-back
     if (def.stunOnPlay) score += 2;
     if (def.poison) score += 1.4;
@@ -57,13 +62,17 @@ function scoreCreaturePlay(run, def, lane) {
   /* Block a lane that would kill the foe next turn. */
   const threat = hero.lanes[lane];
   if (threat && !foe.lanes[lane]) {
-    const incoming = LD.effectiveAtk(duel, threat);
+    const incoming = LD.effectiveAtk(duel, threat, hero);
     if (incoming >= foe.hp + foe.shield) score += 18;
     else if (incoming >= 4) score += 2.5;
   }
   if (def.drawOnPlay) score += 1.6;
-  if (def.shield) score += 1.2;
-  if (def.healHeroOnPlay && foe.hp <= foe.maxHp - 4) score += 2;
+  if (def.shield) score += duel.opponent.face === 'darma' ? 2.6 : 1.2;
+  if (def.healHeroOnPlay && foe.hp <= foe.maxHp - 4) {
+    score += duel.opponent.face === 'darma' ? 4 : 2;
+  }
+  if (duel.opponent.face === 'roro' && (def.poison || def.stunOnPlay)) score += 3;
+  if (duel.opponent.face === 'ratu' && !defender) score += atk * 0.8;
   /* Aura completion is worth real HP. */
   const sameSuit = foe.lanes.filter(c => c && c.def.suit === def.suit).length;
   if (sameSuit === 1) score += 2.4;
@@ -74,6 +83,11 @@ function scoreSpellPlay(run, def) {
   const duel = run.duel;
   const hero = duel.hero, foe = duel.foe;
   const heroBoard = hero.lanes.filter(Boolean);
+  const face = duel.opponent.face;
+  if (face === 'darma' && (def.kind === 'heal' || def.kind === 'shield')) return 7;
+  if (face === 'roro' && (def.kind === 'poison' || def.kind === 'stun' || def.kind === 'storm')) {
+    if (heroBoard.length) return 6 + heroBoard.length * 1.5;
+  }
   switch (def.kind) {
     case 'heal': return foe.hp <= foe.maxHp - def.amount ? 6 + (foe.maxHp - foe.hp) * 0.3 : -2;
     case 'shield': return foe.hp <= 9 ? 5.5 : 1.5;
