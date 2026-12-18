@@ -3,81 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LANTERN DUEL — Pasar Malam</title>
+<title>LANTERN DUEL — Takhta Kegelapan</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cellipse cx='12' cy='13' rx='7.5' ry='9' fill='%23f0a24a'/%3E%3Ccircle cx='12' cy='13' r='3' fill='%23fff3cf'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div id="stage">
-  <!-- painted night-market backdrop, drawn as layered SVG so the table sits inside the scene -->
-  <svg id="backdrop" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#0b1026"/><stop offset=".45" stop-color="#1b1e3f"/>
-        <stop offset=".72" stop-color="#3a2340"/><stop offset="1" stop-color="#241423"/>
-      </linearGradient>
-      <linearGradient id="wet" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#2a1a33"/><stop offset="1" stop-color="#0d0a18"/>
-      </linearGradient>
-      <radialGradient id="moonGlow" cx=".5" cy=".5" r=".5">
-        <stop offset="0" stop-color="#ffe9b8" stop-opacity=".9"/>
-        <stop offset=".35" stop-color="#ffca7a" stop-opacity=".35"/>
-        <stop offset="1" stop-color="#ffca7a" stop-opacity="0"/>
-      </radialGradient>
-      <linearGradient id="stallRoof" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#5c2e3e"/><stop offset="1" stop-color="#33192a"/>
-      </linearGradient>
-      <linearGradient id="stallRoof2" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#274b4a"/><stop offset="1" stop-color="#142c30"/>
-      </linearGradient>
-    </defs>
-    <rect width="1280" height="720" fill="url(#sky)"/>
-    <circle cx="1115" cy="92" r="150" fill="url(#moonGlow)"/>
-    <circle cx="1115" cy="92" r="34" fill="#ffeec4"/>
-    <circle cx="1102" cy="82" r="30" fill="#f7dc9f" opacity=".55"/>
-    <g id="stars"></g>
-    <!-- distant rooftops -->
-    <path d="M0 330 L70 300 L150 322 L235 288 L330 318 L430 292 L540 320 L650 290 L760 318 L870 294 L975 320 L1080 292 L1180 318 L1280 296 L1280 470 L0 470 Z" fill="#171233" opacity=".85"/>
-    <!-- left warung -->
-    <g>
-      <path d="M-10 250 L210 218 L238 268 L8 296 Z" fill="url(#stallRoof)"/>
-      <path d="M-10 250 L210 218 L218 236 L0 266 Z" fill="#7a3b4a" opacity=".8"/>
-      <rect x="18" y="292" width="12" height="230" fill="#241126"/>
-      <rect x="196" y="272" width="12" height="250" fill="#241126"/>
-      <rect x="8" y="430" width="216" height="20" rx="4" fill="#3a1d2b"/>
-      <rect x="8" y="450" width="216" height="72" fill="#1d0f22"/>
-      <g opacity=".9">
-        <rect x="34" y="392" width="34" height="38" rx="5" fill="#8a4a2b"/>
-        <rect x="76" y="400" width="28" height="30" rx="5" fill="#a86a35"/>
-        <rect x="112" y="390" width="36" height="40" rx="5" fill="#6d7a35"/>
-        <rect x="156" y="402" width="30" height="28" rx="5" fill="#93502e"/>
-      </g>
-      <ellipse cx="112" cy="372" rx="120" ry="46" fill="#ffb35c" opacity=".13"/>
-    </g>
-    <!-- right warung -->
-    <g>
-      <path d="M1052 262 L1290 232 L1290 300 L1078 306 Z" fill="url(#stallRoof2)"/>
-      <path d="M1052 262 L1290 232 L1290 252 L1064 280 Z" fill="#35655f" opacity=".85"/>
-      <rect x="1072" y="300" width="12" height="222" fill="#101d24"/>
-      <rect x="1252" y="288" width="12" height="234" fill="#101d24"/>
-      <rect x="1058" y="438" width="232" height="20" rx="4" fill="#17303a"/>
-      <rect x="1058" y="458" width="232" height="64" fill="#0d1a24"/>
-      <g opacity=".9">
-        <circle cx="1110" cy="416" r="17" fill="#c9573f"/><circle cx="1150" cy="420" r="14" fill="#e08a3c"/>
-        <circle cx="1188" cy="414" r="16" fill="#7d9b45"/><circle cx="1228" cy="420" r="13" fill="#c9a13b"/>
-      </g>
-      <ellipse cx="1170" cy="382" rx="118" ry="44" fill="#7ad9c2" opacity=".10"/>
-    </g>
-    <!-- wet ground -->
-    <rect y="520" width="1280" height="200" fill="url(#wet)"/>
-    <g id="puddles" opacity=".5">
-      <ellipse cx="180" cy="640" rx="170" ry="20" fill="#ff9d5c" opacity=".16"/>
-      <ellipse cx="640" cy="682" rx="330" ry="24" fill="#ffb35c" opacity=".13"/>
-      <ellipse cx="1110" cy="636" rx="160" ry="18" fill="#7ad9c2" opacity=".13"/>
-      <ellipse cx="430" cy="606" rx="120" ry="13" fill="#c9a7ff" opacity=".12"/>
-      <ellipse cx="880" cy="600" rx="110" ry="12" fill="#ffd98a" opacity=".12"/>
-    </g>
-  </svg>
+  <!-- Dark world backdrop (revision 13): blood moon, black fortress,
+       fog and obsidian battlefield; centre ground kept calm. -->
+  <img id="backdrop" src="assets/darkworld.jpg" alt="" draggable="false">
+  <div id="backdropShade" aria-hidden="true"></div>
   <div id="lanternStrings" aria-hidden="true"></div>
   <canvas id="fxCanvas" width="1280" height="720" aria-hidden="true"></canvas>
 
