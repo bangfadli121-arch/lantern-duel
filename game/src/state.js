@@ -84,6 +84,7 @@ LD.newRun = function () {
   return {
     stage: 0,                 // which opponent (0..2)
     deckIds: LD.START_DECK.slice(),
+    relics: [],               // passive powers drafted between duels
     duel: null,
     stats: { played: 0, kills: 0, damageDealt: 0, rounds: 0, duelsWon: 0 },
     phase: 'title'            // title | duel | draft | win | loss
@@ -101,6 +102,7 @@ LD.startDuel = function (run) {
     intent: null,             // {suit, lane} telegraphed for this round
     selected: -1,             // selected hand index
     laneCursor: 1,
+    relics: (run.relics || []).slice(),
     busy: false,
     over: false,
     message: '',
@@ -108,6 +110,7 @@ LD.startDuel = function (run) {
   };
   run.duel = duel;
   run.phase = 'duel';
+  if (LD.hasRelic(run, 'payung-abadi')) duel.hero.shield = 3;
   for (let i = 0; i < 5; i++) { LD.drawCard(duel.hero); LD.drawCard(duel.foe); }
   LD.beginRound(run, true);
   return duel;
@@ -147,9 +150,13 @@ LD.refreshAuras = function (side) {
   return auras;
 };
 
-/* Effective ATK right now: printed atk + weather boost for its suit. */
-LD.effectiveAtk = function (duel, creature) {
+/* Effective ATK right now: printed atk + weather boost for its suit,
+   +1 for your Lentera creatures while Lentera Pusaka is owned. */
+LD.effectiveAtk = function (duel, creature, ownerSide) {
   let atk = creature.def.atk;
   if (duel.weather.suit === creature.def.suit) atk += 1;
+  const mine = ownerSide ? ownerSide === duel.hero : creature.isHero;
+  if (mine && creature.def.suit === 'lentera' &&
+      duel.relics && duel.relics.includes('lentera-pusaka')) atk += 1;
   return atk;
 };
