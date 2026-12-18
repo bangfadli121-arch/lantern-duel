@@ -81,6 +81,11 @@ LD.bindInput = function (run) {
         if (run.draftIds && run.draftIds[idx]) LD.pickDraft(run, run.draftIds[idx]);
         return;
       }
+      if (action === 'relic') {
+        const idx = parseInt(actionEl.getAttribute('data-index'), 10);
+        if (run.relicIds && run.relicIds[idx]) LD.pickRelic(run, run.relicIds[idx]);
+        return;
+      }
     }
     if (ev.target.closest('#muteBtn')) {
       const muted = LD.audio.toggleMute();
@@ -121,6 +126,11 @@ LD.bindInput = function (run) {
       if (run.draftIds && run.draftIds[idx]) LD.pickDraft(run, run.draftIds[idx]);
       return;
     }
+    if (run.phase === 'relic' && ['1', '2', '3'].includes(key)) {
+      const idx = parseInt(key, 10) - 1;
+      if (run.relicIds && run.relicIds[idx]) LD.pickRelic(run, run.relicIds[idx]);
+      return;
+    }
     if (run.phase !== 'duel') return;
     const duel = run.duel;
     if (key >= '1' && key <= '7') {
@@ -149,8 +159,10 @@ LD.restartRun = function (run) {
   const fresh = LD.newRun();
   run.stage = fresh.stage;
   run.deckIds = fresh.deckIds;
+  run.relics = fresh.relics;
   run.stats = fresh.stats;
   run.draftIds = null;
+  run.relicIds = null;
   LD.hideOverlay();
   LD.audio.unlock();
   LD.audio.turn();
